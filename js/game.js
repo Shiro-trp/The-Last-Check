@@ -126,24 +126,15 @@ function finishGame() {
 
   const remaining = countAllIssues();
 
-  // 校内に不備が残っている場合
-  if (remaining > 0) {
-    setMessage("issuesRemain", {
-      n: remaining
-    });
-
-    return;
-  }
-
   // 鍵当番など、追加の完退条件を満たしていない場合
-  if (!canCompleteExit()) {
+  if (!canCompleteExit(true)) {
     setMessage("keyDutyIncomplete");
     return;
   }
 
   // 完退成功
   gameFinished = true;
-  SurvivalProgress.record(timeLimitExceeded ? "B" : "S", "職員玄関から完退");
+  SurvivalProgress.record(timeLimitExceeded ? "B" : remaining > 0 ? "A" : "S", timeLimitExceeded ? "時間超過後に完退" : remaining > 0 ? "不備を残して完退" : "不備なしで完退");
 
   stopMoving();
   stopHallMoving();
