@@ -1123,3 +1123,106 @@
     padding-bottom: 5px;
   }
 }
+
+
+/* ========================================
+   ver.0.4.0 / MOBILE GAME LAYOUT REPAIR
+   二重枠・操作ボタン欠落・メッセージによる画面揺れを修正
+======================================== */
+body.game-started .game {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  width: min(92%, 500px);
+  height: 100dvh;
+  min-height: 0;
+  margin: 0 auto;
+  padding: max(4px, env(safe-area-inset-top)) 0 max(6px, env(safe-area-inset-bottom));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* メッセージ欄は常に一定高。2行を超える内容は欄内で切り詰める */
+#message {
+  flex: 0 0 58px;
+  height: 58px;
+  min-height: 58px;
+  max-height: 58px;
+  margin: 0 0 6px;
+  overflow: hidden;
+}
+
+/* 外側のゲーム枠をなくし、各エリアの枠だけを残す */
+#game-viewport {
+  flex: 1 1 0%;
+  width: 100%;
+  height: 0;
+  min-height: 0;
+  max-height: none;
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  overflow: hidden;
+}
+
+/* 操作列は縮ませず、画面下部に常時確保 */
+body.game-started .game .area-controls,
+body.game-started .game .controls,
+body.game-started .game .equipment-controls {
+  flex-shrink: 0;
+  min-height: 42px;
+  height: 42px;
+}
+
+body.game-started .game .area-controls {
+  flex-basis: 42px;
+  margin: 0 0 5px;
+}
+
+body.game-started .game .controls {
+  flex-basis: 42px;
+  margin: 0 0 5px;
+}
+
+body.game-started .game .equipment-controls {
+  flex-basis: 42px;
+  margin: 0;
+}
+
+body.game-started .game .area-controls button:not([hidden]),
+body.game-started .game .controls button,
+body.game-started .game .equipment-controls button:not([hidden]) {
+  min-height: 42px;
+  height: 42px;
+}
+
+/* 画面の高さが小さい端末では操作列を少し圧縮 */
+@media (max-height: 720px) {
+  #message {
+    flex-basis: 54px;
+    height: 54px;
+    min-height: 54px;
+    max-height: 54px;
+  }
+
+  body.game-started .game .area-controls,
+  body.game-started .game .controls,
+  body.game-started .game .equipment-controls {
+    flex-basis: 38px;
+    min-height: 38px;
+    height: 38px;
+  }
+
+  body.game-started .game .area-controls button:not([hidden]),
+  body.game-started .game .controls button,
+  body.game-started .game .equipment-controls button:not([hidden]) {
+    min-height: 38px;
+    height: 38px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+}
