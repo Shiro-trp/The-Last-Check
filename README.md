@@ -78,7 +78,7 @@
 
 ### ゲームオーバー条件
 
-- 管理員さんに捕まった際、信頼度が5に到達する。
+- 管理員さんに捕まった後、日次評価Cによる信頼度変化で5に到達する。
 - 日次結果によって信頼度が5に到達する。
 
 時間切れだけではゲームオーバーになりません。制限時間終了後も完退を目指せます。
@@ -161,7 +161,7 @@ Some events introduce additional tasks beyond the regular facility inspections. 
 
 ### Game Over Conditions
 
-- Being caught by the administrator causes the trust level to reach 5.
+- Being caught gives a C grade; the resulting trust change can raise trust to 5.
 - A daily result raises the trust level to 5.
 
 The time limit expiring does not immediately end the game. You can continue trying to leave school.
