@@ -1317,3 +1317,53 @@ body.game-started .game > .equipment-controls button {
   filter: none !important;
   opacity: 1 !important;
 }
+
+
+/* ========================================
+   ver.0.4.0 / LIGHTING LAYER STACK FIX
+   暗転は背景シーンだけ。HUD・操作UIは常に前面。
+======================================== */
+
+/* シーンを暗転レイヤーの下に配置 */
+#game-viewport > .room,
+#game-viewport > #hallway-scene,
+#game-viewport > #branch-hallway-scene,
+#game-viewport > #staff-entrance-scene,
+#game-viewport > #staff-office-scene {
+  position: relative;
+  z-index: 1;
+}
+
+/* 照明はゲーム画面内の背景より上、HUDより下 */
+#game-viewport > #lighting-layer {
+  position: absolute;
+  inset: 4px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* アイテム欄・タスクは照明レイヤーより確実に前面へ */
+#game-viewport > #inventory,
+#game-viewport > #task-panel {
+  position: absolute;
+  z-index: 20 !important;
+  isolation: isolate;
+}
+
+/* 画面外にある操作UIも照明や親要素の影響を受けない */
+.game > .area-controls,
+.game > .controls,
+.game > .equipment-controls {
+  position: relative;
+  z-index: 30;
+  filter: none !important;
+  opacity: 1 !important;
+  isolation: isolate;
+}
+
+.game > .area-controls button,
+.game > .controls button,
+.game > .equipment-controls button {
+  filter: none !important;
+  opacity: 1 !important;
+}
