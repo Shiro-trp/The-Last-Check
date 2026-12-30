@@ -258,3 +258,110 @@
   color: #9ee6a0;
   font-weight: bold;
 }
+
+/* ========================================
+   ver.0.4.0 STEP 2
+   TASK監視端末パネル
+======================================== */
+
+#task-panel {
+  width: 142px;
+  max-width: calc(100% - 12px);
+  color: #e8e5df;
+  background:
+    linear-gradient(145deg, rgba(24, 27, 30, 0.98), rgba(7, 9, 11, 0.98));
+  border: 1px solid #62676b;
+  border-top-color: #969b9e;
+  border-left: 3px solid #9b2424;
+  border-radius: 3px;
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.55),
+    inset 0 0 12px rgba(255, 255, 255, 0.025);
+  font-family: "Arial", "Noto Sans JP", sans-serif;
+  letter-spacing: 0.35px;
+}
+
+#task-panel:has(#task-list:not([hidden])) {
+  width: min(280px, calc(100% - 12px));
+}
+
+#task-toggle {
+  min-height: 34px;
+  padding: 7px 9px;
+  color: #e9e7e2;
+  background:
+    linear-gradient(180deg, rgba(58, 62, 65, 0.95), rgba(22, 25, 28, 0.98));
+  border: 0;
+  border-bottom: 1px solid #555b5f;
+  border-radius: 2px;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-align: left;
+}
+
+#task-toggle span:first-child {
+  color: #f0d6d2;
+  font-weight: 900;
+}
+
+#task-progress {
+  margin-left: auto;
+  margin-right: 8px;
+  color: #d8c6a0;
+  font-variant-numeric: tabular-nums;
+}
+
+#task-arrow {
+  color: #d34a4a;
+}
+
+#task-list {
+  padding: 9px 10px 10px;
+  border-top: 1px solid #090a0b;
+  background: rgba(5, 7, 9, 0.94);
+}
+
+.task-category {
+  margin: 7px 0 5px;
+  padding: 3px 6px;
+  color: #d7b7a0;
+  background: rgba(100, 32, 29, 0.24);
+  border-left: 2px solid #a52a2a;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.task-item {
+  gap: 8px;
+  color: #d5d5d2;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.task-item > span:first-child {
+  flex: 0 0 13px;
+  color: #c94b4b;
+  font-weight: 900;
+}
+
+.task-item.completed {
+  color: #777d7d;
+  opacity: 0.72;
+}
+
+.task-item.completed > span:first-child {
+  color: #82a18a;
+}
+
+#event-task-list .task-item:last-child {
+  color: #d7c18c;
+}
+
+#task-exit .task-item {
+  margin-top: 3px;
+  padding: 6px 7px;
+  color: #e5d4a9;
+  background: rgba(112, 83, 32, 0.18);
+  border: 1px solid rgba(164, 128, 57, 0.42);
+  font-weight: 800;
+}
