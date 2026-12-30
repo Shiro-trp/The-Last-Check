@@ -23,6 +23,7 @@ function applyLanguage() {
   );
 
   languageStatus.textContent = t("currentLanguage");
+  if (typeof SurvivalProgress !== "undefined") SurvivalProgress.renderHistory();
 
   updateAreaButtons();
   renderRoom();
@@ -95,6 +96,7 @@ settingsButton.addEventListener("click", () => {
   scoreAttackScreen.style.display = "none";
   settingsScreen.style.display = "flex";
   timerElement.hidden = true;
+  if (typeof SurvivalProgress !== "undefined") SurvivalProgress.renderHistory();
 });
 // 作戦説明 → 活動内容選択
 startButton.addEventListener("click", () => {
@@ -263,6 +265,8 @@ enterStaffOfficeButton.addEventListener(
   "click",
   enterStaffOffice
 );
+
+enterStaffEntranceButton.addEventListener("click", enterStaffEntrance);
 
 returnToBranchHallwayButton.addEventListener(
   "click",
