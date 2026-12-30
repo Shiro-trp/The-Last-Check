@@ -1226,3 +1226,94 @@ body.game-started .game .equipment-controls button:not([hidden]) {
     padding-bottom: 4px;
   }
 }
+
+
+/* ========================================
+   ver.0.4.0 / BIOHAZARD FRAME & LIGHTING SCOPE
+   外枠はゲーム画面だけに適用し、暗転は画面内に限定
+======================================== */
+
+/* ゲーム画面専用の統一フレーム */
+body.game-started #game-viewport {
+  position: relative;
+  box-sizing: border-box;
+  padding: 4px;
+  border: 3px solid #55504a;
+  border-top-color: #9a3934;
+  border-left-color: #7b3430;
+  border-radius: 5px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.10), transparent 22%),
+    linear-gradient(180deg, #25292c 0%, #111619 48%, #080b0d 100%);
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,.9),
+    0 0 0 2px rgba(133,104,78,.42),
+    inset 0 1px 0 rgba(255,255,255,.10),
+    0 5px 14px rgba(0,0,0,.52);
+  overflow: hidden;
+}
+
+/* 各エリアの個別枠を外し、共通フレーム内に統一 */
+body.game-started #game-viewport .room,
+body.game-started #game-viewport #hallway-viewport,
+body.game-started #game-viewport #branch-hallway-viewport,
+body.game-started #game-viewport #staff-office-viewport,
+body.game-started #game-viewport #staff-entrance-viewport {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  border: 0;
+  border-radius: 1px;
+}
+
+/* シーンをフレーム内いっぱいに配置 */
+body.game-started #game-viewport .room {
+  position: relative;
+  flex: 1 1 auto;
+}
+
+/* 消灯時の暗転レイヤーはゲーム画面の内側だけ */
+#lighting-layer {
+  position: absolute;
+  inset: 4px;
+  z-index: 8;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#lighting-layer[hidden] {
+  display: none !important;
+}
+
+#flashlight-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* HUDや操作ボタンは照明レイヤーより常に手前 */
+#inventory,
+#task-panel {
+  z-index: 30;
+}
+
+body.game-started .game > .area-controls,
+body.game-started .game > .controls,
+body.game-started .game > .equipment-controls {
+  position: relative;
+  z-index: 40;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+/* ボタン自体は照明状態に左右されない */
+body.game-started .game > .area-controls button,
+body.game-started .game > .controls button,
+body.game-started .game > .equipment-controls button {
+  filter: none !important;
+  opacity: 1 !important;
+}
