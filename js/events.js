@@ -176,8 +176,7 @@ function showKeyDutyNotice() {
   // 鍵をインベントリに追加
   const added = addItem(
     "musicRoomKey",
-    "musicRoomKeyName",
-    "🔑"
+    "musicRoomKeyName"
   );
 
   if (!added) return;
