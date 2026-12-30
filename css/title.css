@@ -509,3 +509,96 @@ letter-spacing: 3px;
 #activity-screen .title-main {
   padding-top: 20px;
 }
+/* ver.0.4.0 / ゲームモード選択・スコアアタック案内 */
+#mode-screen,
+#score-attack-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 24px;
+  overflow-y: auto;
+  background: radial-gradient(ellipse at center, #1c1718 0%, #0b0b0d 58%, #030304 100%);
+  color: #e8e5df;
+}
+
+#mode-screen .title-content,
+#score-attack-screen .title-content {
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+}
+
+#mode-screen h1,
+#score-attack-screen h1 {
+  margin: 22px 0;
+  color: #e3dfd8;
+  font-size: clamp(28px, 8vw, 42px);
+  letter-spacing: 2px;
+}
+
+.mode-options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mode-choice {
+  width: 100%;
+  min-height: 88px;
+  padding: 18px;
+  box-sizing: border-box;
+  border: 1px solid #633333;
+  border-radius: 3px;
+  background: rgba(35, 16, 17, 0.88);
+  color: #e8e5df;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mode-choice:active {
+  border-color: #d45b53;
+  background: #572020;
+}
+
+.mode-choice span {
+  display: block;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.mode-choice small {
+  display: block;
+  margin-top: 9px;
+  color: #aaa09a;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+#mode-screen #mode-back-button,
+#score-attack-screen #score-back-button {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  min-height: 54px;
+  margin: 22px auto 0;
+  border: 1px solid #75413d;
+  border-radius: 3px;
+  background: #211719;
+  color: #e8e5df;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.mode-notice {
+  margin: 20px 0;
+  padding: 16px;
+  border-left: 3px solid #9b2929;
+  background: rgba(45, 25, 25, 0.55);
+  color: #c8bdb5;
+  line-height: 1.7;
+}
