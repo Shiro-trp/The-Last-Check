@@ -28,6 +28,7 @@ function applyLanguage() {
   renderRoom();
 
   setMessage(currentMessageKey, currentMessageValues);
+  if (typeof SurvivalProgress !== "undefined") SurvivalProgress.refresh();
 }
 
 japaneseButton.addEventListener("click", () => {
