@@ -77,6 +77,7 @@ remainingSeconds -= teacherTalkPenalty;
 ======================================== */
 
 function hideGameButtons() {
+  enterStaffEntranceButton.hidden = true;
   leftButton.hidden = true;
   rightButton.hidden = true;
   inspectButton.hidden = true;
@@ -94,7 +95,10 @@ function failByTimeout() {
   remainingSeconds = 0;
   updateTimerDisplay();
   timerElement.classList.add("time-warning");
+  document.body.classList.add("time-over");
+  administratorChasing = true;
   setMessage("timeoutMessage");
+  updateAreaButtons();
 }
 function failByAdministrator() {
   if (gameFinished) return;
@@ -123,7 +127,9 @@ function failByAdministrator() {
 }
 
 function finishGame() {
-  if (!inHallway || gameFinished) return;
+  const normalExit = inHallway && isAtEntrance() && !timeLimitExceeded;
+  const staffExit = inStaffEntrance && timeLimitExceeded;
+  if ((!normalExit && !staffExit) || gameFinished) return;
 
   const remaining = countAllIssues();
 
@@ -133,9 +139,9 @@ function finishGame() {
     return;
   }
 
-  // 完退成功
+  // 時間超過後は職員玄関からの完退のみB評価。
   gameFinished = true;
-  SurvivalProgress.record(timeLimitExceeded ? "B" : remaining > 0 ? "A" : "S", timeLimitExceeded ? "時間超過後に完退" : remaining > 0 ? "不備を残して完退" : "不備なしで完退");
+  SurvivalProgress.record(timeLimitExceeded ? "B" : remaining > 0 ? "A" : "S", timeLimitExceeded ? "職員玄関から時間超過後に完退" : remaining > 0 ? "不備を残して完退" : "不備なしで完退");
 
   stopMoving();
   stopHallMoving();
@@ -230,6 +236,9 @@ function restartGame() {
   };
 
   inStaffOffice = false;
+  inStaffEntrance = false;
+  document.body.classList.remove("time-over", "staff-exit-route");
+  enterStaffEntranceButton.hidden = true;
 
   // 懐中電灯を再配布
   addItem("flashlight", "flashlightName");
