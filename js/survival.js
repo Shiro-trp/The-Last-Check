@@ -199,9 +199,20 @@ const SurvivalProgress = (() => {
 
 
   function showDayIntro() {
-    const panel = document.getElementById("survival-result");
-    if (!panel) return;
+    let panel = document.getElementById("survival-result");
+    if (!panel) {
+      panel = document.createElement("section");
+      panel.id = "survival-result";
+      panel.setAttribute("role", "dialog");
+      panel.setAttribute("aria-live", "polite");
+      document.querySelector(".game").appendChild(panel);
+    }
     const english = currentLanguage === "en";
+
+    // 初回開始でもイントロを表示できるよう、ゲーム画面を先に有効化する。
+    activityScreen.style.display = "none";
+    timerElement.hidden = true;
+    document.body.classList.add("game-started");
     const dayNames = english
       ? ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"]
       : ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"];
@@ -266,6 +277,7 @@ const SurvivalProgress = (() => {
       state.active = true; state.finished = false; state.dayRecorded = false;
     }
     updateStatus();
+    showDayIntro();
   }
 
   function record(grade, detail) {
