@@ -362,3 +362,11 @@
   image-rendering: pixelated;
   pointer-events: none;
 }
+
+/* ver.0.4.0 / 時間超過後の職員玄関ルート */
+#staff-entrance-scene[hidden] { display:none !important; }
+#staff-entrance-viewport { position:relative; width:100%; height:280px; overflow:hidden; box-sizing:border-box; border:5px solid #8b6b45; border-radius:8px; background:linear-gradient(180deg,#d9d2c2 0 68%,#8b6547 68% 100%); }
+#staff-entrance-world { position:relative; width:100%; height:100%; }
+#staff-entrance-world::before { content:"STAFF EXIT"; position:absolute; left:50%; top:28px; transform:translateX(-50%); width:116px; height:176px; display:flex; align-items:center; justify-content:center; box-sizing:border-box; color:#d9d0bd; background:linear-gradient(90deg,#24292c,#485054 48%,#202427); border:5px solid #5b5145; border-bottom-width:9px; box-shadow:inset 0 0 0 3px #171a1c,0 4px 8px rgba(0,0,0,.35); font:800 11px Arial,sans-serif; letter-spacing:2px; }
+#staff-entrance-player { position:absolute; left:28px; bottom:0; width:64px; height:64px; z-index:2; }
+#staff-entrance-player img { width:100%; height:100%; object-fit:contain; image-rendering:pixelated; }
