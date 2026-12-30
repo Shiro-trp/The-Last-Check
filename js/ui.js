@@ -126,44 +126,8 @@ function updateActivitySelection() {
 // 活動内容決定 → ゲーム開始
 startGameButton.addEventListener("click", () => {
   if (selectedGameMode !== "survival") return;
+  // 初日は「第1日目」のイントロを表示し、開始ボタン後にタイマーを動かす。
   SurvivalProgress.start();
-  activityScreen.style.display = "none";
-  timerElement.hidden = false;
-
-// 音楽室を表示
-room.hidden = false;
-hallwayScene.hidden = true;
-branchHallwayScene.hidden = true;
-staffEntranceScene.hidden = true;
-staffOfficeScene.hidden = true;
-
-// 設備の不備を再抽選
-randomizeIssues();
-// ゲーム開始直後のボタン表示
-cleanupInstrumentsButton.hidden = true;
-inspectButton.hidden = false;
-fixButton.hidden = true;
-renderRoom();
-updateAreaButtons();
-
-  // 今日のイベントを決定
-  determineEvents();
-  updateTaskUI();
-
-  document.body.classList.add("game-started");
-
-  setMessage("initialMessage");
-
-  // タイマー開始
-  startTimer();
-
-  // 先生の話イベントを適用
-  applyTeacherTalk();
-
-  // 先生の話が発生しなかった場合は鍵当番を通知
-  if (!todayEvents.teacherTalk) {
-    showKeyDutyNotice();
-  }
 });
 
 backToTitleButton.addEventListener("click", showTitle);
