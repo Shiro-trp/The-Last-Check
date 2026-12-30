@@ -1374,3 +1374,36 @@ body.time-over #game-viewport > #hallway-scene,
 body.time-over #game-viewport > #branch-hallway-scene { filter:brightness(.36) saturate(.55); }
 body.time-over #timer { border-color:#a52b2b; color:#ff8c82; box-shadow:0 0 14px rgba(190,35,35,.24); }
 
+
+
+/* ver.0.4.0 / GAME VIEWPORT HEIGHT RESTORE
+   ゲーム本体を従来のコンパクトな固定高に戻し、
+   余った縦スペースをゲーム画面が吸収しないようにする。
+*/
+body.game-started #game-viewport {
+  flex: 0 0 280px;
+  width: 100%;
+  height: 280px;
+  min-height: 280px;
+  max-height: 280px;
+  margin: 0 0 6px;
+  box-sizing: border-box;
+}
+
+@media (max-height: 720px) {
+  body.game-started #game-viewport {
+    flex-basis: 185px;
+    height: 185px;
+    min-height: 185px;
+    max-height: 185px;
+  }
+}
+
+@media (max-height: 520px) {
+  body.game-started #game-viewport {
+    flex-basis: 150px;
+    height: 150px;
+    min-height: 150px;
+    max-height: 150px;
+  }
+}
