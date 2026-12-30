@@ -23,7 +23,7 @@ const SurvivalProgress = (() => {
     else if (grade === "B") state.trust = Math.min(5, state.trust + 1);
     else if (grade === "C") {
       state.trust = state.trust === 1 ? 3 :
-        state.trust === 2 ? 4 : Math.min(5, state.trust + 2);
+        state.trust === 2 ? 4 : state.trust === 3 ? 4 : 5;
     }
   }
 
@@ -53,6 +53,8 @@ const SurvivalProgress = (() => {
       if (state.finished) {
         state.day = 1; state.trust = 3; state.grades = []; state.times = [];
         state.active = false; state.finished = false;
+        const status = document.getElementById("survival-status");
+        if (status) status.remove();
         showTitle();
       } else {
         state.day++;
@@ -65,11 +67,24 @@ const SurvivalProgress = (() => {
     restartButton.hidden = true;
   }
 
+  function updateStatus() {
+    let status = document.getElementById("survival-status");
+    if (!status) {
+      status = document.createElement("div");
+      status.id = "survival-status";
+      const game = document.querySelector(".game");
+      if (game) game.prepend(status);
+    }
+    const weekdays = ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"];
+    status.textContent = "DAY " + state.day + " / 7　" + weekdays[state.day - 1] + "　｜　TRUST " + state.trust + " / 5";
+  }
+
   function start() {
     if (!state.active) {
       state.day = 1; state.trust = 3; state.grades = []; state.times = [];
       state.active = true; state.finished = false;
     }
+    updateStatus();
   }
 
   function record(grade, detail) {
@@ -78,6 +93,7 @@ const SurvivalProgress = (() => {
     state.times.push(Math.max(0, remainingSeconds));
     updateTrust(grade);
     if (state.day >= 7 || state.trust >= 5) state.finished = true;
+    updateStatus();
     showResult(grade, detail);
   }
 
