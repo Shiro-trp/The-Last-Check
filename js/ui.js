@@ -100,6 +100,7 @@ function updateActivitySelection() {
 
 // 活動内容決定 → ゲーム開始
 startGameButton.addEventListener("click", () => {
+  SurvivalProgress.start();
   activityScreen.style.display = "none";
   timerElement.hidden = false;
 
