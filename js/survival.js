@@ -49,12 +49,7 @@ const SurvivalProgress = (() => {
     ).join("　｜　");
     record.textContent = "週間記録：" + history +
       (state.day >= 7 && state.trust < 5 ? "｜合計 " + total + " / 28点｜最終評価 " + finalGrade(total) : "");
-    const timeRecord = document.createElement("p");
-    const remaining = state.times[state.times.length - 1] || 0;
-    const elapsed = Math.max(0, 300 - remaining);
-    timeRecord.textContent = "今回の所要時間：" +
-      String(Math.floor(elapsed / 60)).padStart(2, "0") + ":" +
-      String(elapsed % 60).padStart(2, "0");
+
     const next = document.createElement("button");
     next.type = "button";
     next.textContent = state.finished ? "タイトルへ戻る" : "次の日へ";
@@ -73,7 +68,14 @@ const SurvivalProgress = (() => {
         // 次の日は活動内容を改めて選択してから開始する。
       }
     });
-    panel.append(heading, summary, record, timeRecord, next);
+    panel.append(heading, summary, record);
+    if (state.day >= 7 && state.trust < 5) {
+      const final = document.createElement("p");
+      final.className = "survival-final-grade";
+      final.textContent = finalGrade(total);
+      panel.append(final);
+    }
+    panel.append(next);
     panel.hidden = false;
     restartButton.hidden = true;
   }
