@@ -8,8 +8,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#030304",
-  "theme_color": "#030304",
+  "background_color": "#7a0b0a",
+  "theme_color": "#7a0b0a",
   "icons": [
     {
       "src": "assets/Thelastcheck-app-icon.svg",
