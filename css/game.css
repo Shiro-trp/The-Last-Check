@@ -568,3 +568,82 @@
   text-shadow: 0 0 18px rgba(155, 41, 41, 0.45);
 }
 #survival-result p { overflow-wrap: anywhere; }
+
+
+/* ========================================
+   ver.0.4.0 / SURVIVAL HUD & CINEMATIC RESULTS
+======================================== */
+#survival-status {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px 10px 8px;
+  background:
+    linear-gradient(180deg, rgba(34, 25, 25, .98), rgba(8, 10, 12, .98));
+  border-top: 1px solid #a0443d;
+  border-bottom: 2px solid #552321;
+  box-shadow: 0 3px 12px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.05);
+}
+.survival-status-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.survival-day-label { display:flex; align-items:baseline; gap:5px; color:#e8dfd3; }
+.survival-day-caption,.survival-day-total { color:#a99c91; font-size:10px; letter-spacing:1px; }
+.survival-day-number { color:#f1d7b2; font-size:25px; line-height:1; text-shadow:0 0 12px rgba(198,69,57,.35); }
+.survival-trust { color:#d8c6a0; font-size:11px; font-weight:800; letter-spacing:1px; }
+.survival-week-track { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; }
+.survival-day-cell { min-width:0; display:flex; flex-direction:column; align-items:center; gap:3px; padding:4px 1px; color:#777; background:#101315; border:1px solid #34393b; border-radius:2px; }
+.survival-cell-day { font-size:9px; color:#85817b; }
+.survival-cell-grade { font-size:14px; color:#777; line-height:1.1; }
+.survival-day-cell.current { border-color:#c34b43; background:rgba(105,31,29,.28); animation:survival-current-pulse 1.8s ease-in-out infinite; }
+.survival-day-cell.current .survival-cell-day { color:#e4b5a8; }
+.survival-day-cell.recorded .survival-cell-grade { color:#e8d9c4; }
+.survival-day-cell.grade-s .survival-cell-grade,.grade-s { color:#e7c778 !important; }
+.survival-day-cell.grade-a .survival-cell-grade,.grade-a { color:#a9c9a7 !important; }
+.survival-day-cell.grade-b .survival-cell-grade,.grade-b { color:#d7b47c !important; }
+.survival-day-cell.grade-c .survival-cell-grade,.grade-c { color:#e07870 !important; }
+.survival-current-evaluation { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:5px; border-top:1px solid rgba(255,255,255,.09); }
+.survival-evaluation-caption { color:#928b83; font-size:10px; letter-spacing:.7px; }
+.survival-evaluation-grade,.survival-evaluation-pending { color:#e5d3bb; font-size:12px; font-weight:900; letter-spacing:1px; }
+.survival-evaluation-pending { color:#8e8982; }
+#survival-result.survival-result-overlay { overflow-y:auto; justify-content:flex-start; gap:10px; padding:clamp(18px,5vh,42px) 18px 24px; background:radial-gradient(ellipse at 50% 15%,rgba(82,35,32,.48),transparent 48%),rgba(3,4,5,.97); border-top:3px solid #a83b35; }
+.survival-result-header { width:min(100%,520px); text-align:center; animation:survival-rise .45s ease both; }
+.survival-result-kicker { color:#a76b62; font-size:9px; letter-spacing:2.2px; }
+#survival-result .survival-result-heading { margin:7px 0 0; color:#eee5d9; font-size:clamp(20px,5.5vw,29px); letter-spacing:2px; }
+.survival-grade-reveal { display:flex; flex-direction:column; align-items:center; gap:4px; width:min(100%,360px); margin:5px 0; padding:12px 18px 14px; background:linear-gradient(145deg,rgba(37,39,39,.96),rgba(12,13,14,.98)); border:1px solid #62564b; border-top:2px solid #b28a58; box-shadow:0 8px 24px rgba(0,0,0,.4); animation:survival-grade-in .65s cubic-bezier(.16,.8,.25,1) .12s both; }
+.survival-grade-caption { color:#b5a38c; font-size:10px; letter-spacing:2px; }
+.survival-grade-value { color:#e7c778; font-size:clamp(64px,18vw,92px); font-weight:900; line-height:1; text-shadow:0 0 24px rgba(210,163,83,.28); }
+.survival-grade-value.grade-a { color:#a9c9a7 !important; }
+.survival-grade-value.grade-b { color:#d7b47c !important; }
+.survival-grade-value.grade-c { color:#e07870 !important; }
+.survival-grade-subtitle { color:#b8b1a8; font-size:11px; letter-spacing:1px; }
+#survival-result .survival-result-detail { margin:0; color:#d7c6a9; font-size:12px; font-weight:800; letter-spacing:1px; }
+#survival-result .survival-result-explanation { margin:0; color:#aaa49c; font-size:12px; }
+.survival-history-title { width:min(100%,520px); margin:5px 0 0; color:#a99b8a; font-size:10px; letter-spacing:2px; text-align:left; }
+.survival-result-history { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; width:min(100%,520px); }
+.survival-history-day { display:flex; flex-direction:column; align-items:center; gap:4px; padding:7px 1px; background:#111416; border:1px solid #34393b; }
+.survival-history-day.active { border-color:#a84b43; background:rgba(105,31,29,.22); }
+.survival-history-weekday { color:#88837c; font-size:9px; }
+.survival-history-day strong { color:#d9d0c4; font-size:18px; }
+.grade-empty { color:#666 !important; }
+.survival-final-summary { display:flex; flex-direction:column; align-items:center; gap:3px; margin:4px 0; padding:9px 22px; border-top:1px solid #80633e; border-bottom:1px solid #80633e; animation:survival-rise .5s ease both; }
+.survival-final-caption { color:#b99b6b; font-size:10px; letter-spacing:2px; }
+#survival-result .survival-final-grade { margin:0; color:#e4c276; font-size:clamp(42px,12vw,60px); text-shadow:0 0 22px rgba(196,148,70,.3); }
+.survival-final-points { color:#bcb2a3; font-size:11px; letter-spacing:1px; }
+#survival-result .survival-result-next { width:min(100%,320px); min-height:46px; margin-top:6px; background:linear-gradient(180deg,#692d29,#301615); border:1px solid #b05a50; border-bottom:3px solid #160a09; letter-spacing:1px; animation:survival-rise .45s ease .25s both; }
+@keyframes survival-current-pulse { 50% { box-shadow:0 0 9px rgba(191,63,54,.35); } }
+@keyframes survival-grade-in { from { opacity:0; transform:translateY(18px) scale(.78); filter:blur(5px); } to { opacity:1; transform:translateY(0) scale(1); filter:blur(0); } }
+@keyframes survival-rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .survival-day-cell.current,.survival-grade-reveal,.survival-result-header,.survival-final-summary,#survival-result .survival-result-next { animation:none !important; }
+}
+@media (max-width:360px) {
+  #survival-status { padding:7px 7px; }
+  .survival-day-number { font-size:22px; }
+  .survival-day-cell { gap:2px; }
+  .survival-cell-grade { font-size:12px; }
+  .survival-result-history { gap:3px; }
+}
