@@ -280,3 +280,9 @@ Implemented Features
 本作は ver.0.4.0 の開発中です。7日間サバイバルの通しテストと不具合修正を進めています。
 
 The game is currently in development for ver.0.4.0. Full seven-day testing and bug fixes are in progress.
+
+
+## ver.0.4.0 survival mode details
+- Trust rank adjusts administrator performance: vision range multipliers are 0.7 / 0.85 / 1.2 / 1.6 for ranks 1–4; movement speed is increased by 1.5× at rank 4.
+- After the five-minute limit, the alert level becomes 4 and the corridor pursuit phase begins. The normal exit is locked; staff-entrance escape is the required route and is graded B.
+- Up to 10 completed survival runs are saved locally in the browser.
