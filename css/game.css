@@ -1768,51 +1768,48 @@ body.game-started .game > .equipment-controls button[hidden] {
 }
 
 
-/* ========================================
-   ver.0.4.0 / 操作パネル常時アクセス対応
-   3列の操作ボタンを一体化し、画面下端に固定する。
-======================================== */
+/* ver.0.4.0: 操作パネルを画面下端に固定 */
 body.game-started .game {
+  overflow-x: hidden !important;
   overflow-y: auto !important;
-  padding-bottom: max(8px, env(safe-area-inset-bottom)) !important;
+  padding-bottom: calc(142px + env(safe-area-inset-bottom)) !important;
 }
-
 body.game-started .game-controls-dock {
-  position: sticky !important;
+  position: fixed !important;
+  left: 50% !important;
   bottom: 0 !important;
-  z-index: 11000 !important;
+  transform: translateX(-50%) !important;
+  z-index: 20000 !important;
   display: flex !important;
-  flex: 0 0 auto !important;
   flex-direction: column !important;
   gap: 4px !important;
-  width: 100% !important;
-  margin-top: auto !important;
-  padding: 6px 0 max(6px, env(safe-area-inset-bottom)) !important;
-  background: linear-gradient(180deg, rgba(7,10,13,.92), #070a0d 24%) !important;
-  border-top: 1px solid #55413c !important;
-  box-shadow: 0 -5px 14px rgba(0,0,0,.42) !important;
+  width: min(92vw, 500px) !important;
+  max-width: 500px !important;
+  margin: 0 !important;
+  padding: 6px 8px calc(8px + env(safe-area-inset-bottom)) !important;
+  background: linear-gradient(180deg, rgba(13,17,20,.97), #080b0e 30%) !important;
+  border: 1px solid #55413c !important;
+  border-bottom: 0 !important;
+  box-shadow: 0 -6px 18px rgba(0,0,0,.62) !important;
   box-sizing: border-box !important;
 }
-
 body.game-started .game-controls-dock > .area-controls,
 body.game-started .game-controls-dock > .controls,
 body.game-started .game-controls-dock > .equipment-controls {
   display: flex !important;
-  flex: 0 0 auto !important;
+  flex: 0 0 38px !important;
   flex-direction: row !important;
   flex-wrap: nowrap !important;
   align-items: stretch !important;
   gap: 6px !important;
   width: 100% !important;
-  height: auto !important;
+  height: 38px !important;
   min-height: 38px !important;
-  max-height: none !important;
+  max-height: 38px !important;
   margin: 0 !important;
   padding: 0 !important;
   overflow: visible !important;
-  box-sizing: border-box !important;
 }
-
 body.game-started .game-controls-dock > .area-controls button:not([hidden]),
 body.game-started .game-controls-dock > .controls button:not([hidden]),
 body.game-started .game-controls-dock > .equipment-controls button:not([hidden]) {
@@ -1826,32 +1823,25 @@ body.game-started .game-controls-dock > .equipment-controls button:not([hidden])
   align-items: center !important;
   justify-content: center !important;
   margin: 0 !important;
-  padding: 4px 5px !important;
+  padding: 3px 5px !important;
+  font-size: 12px !important;
+  line-height: 1.15 !important;
   box-sizing: border-box !important;
   visibility: visible !important;
   opacity: 1 !important;
 }
-
-body.game-started .game-controls-dock button[hidden] {
-  display: none !important;
-}
-
-@media (max-height: 520px) {
-  body.game-started .game-controls-dock {
-    gap: 3px !important;
-    padding-top: 4px !important;
-  }
+body.game-started .game-controls-dock button[hidden] { display: none !important; }
+@media (max-height: 600px) {
+  body.game-started .game { padding-bottom: calc(118px + env(safe-area-inset-bottom)) !important; }
+  body.game-started .game-controls-dock { gap: 3px !important; padding: 4px 6px calc(5px + env(safe-area-inset-bottom)) !important; }
   body.game-started .game-controls-dock > .area-controls,
   body.game-started .game-controls-dock > .controls,
   body.game-started .game-controls-dock > .equipment-controls {
-    min-height: 32px !important;
+    flex-basis: 32px !important; height: 32px !important; min-height: 32px !important; max-height: 32px !important;
   }
   body.game-started .game-controls-dock > .area-controls button:not([hidden]),
   body.game-started .game-controls-dock > .controls button:not([hidden]),
   body.game-started .game-controls-dock > .equipment-controls button:not([hidden]) {
-    height: 32px !important;
-    min-height: 32px !important;
-    max-height: 32px !important;
-    font-size: 11px !important;
+    height: 32px !important; min-height: 32px !important; max-height: 32px !important; font-size: 11px !important;
   }
 }
