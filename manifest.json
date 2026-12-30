@@ -15,7 +15,7 @@
       "src": "assets/Thelastcheck-app-icon.svg",
       "sizes": "432x432",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "maskable"
     }
   ]
 }
