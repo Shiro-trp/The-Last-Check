@@ -345,6 +345,9 @@ if (!isPlayerInAdministratorArea()) {
 
   const distanceAbs = Math.abs(distance);
 
+  // 時間超過後は同じ廊下にいる間、追跡状態へ移行する。
+  if (timeLimitExceeded && isPlayerInAdministratorArea()) administratorChasing = true;
+
   // ----------------------------------------
   // 発見
   // ----------------------------------------
