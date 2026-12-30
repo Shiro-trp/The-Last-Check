@@ -2,6 +2,10 @@
 
 ### Version: 0.4.0 (Development)
 
+- Seven-day survival mode with daily S/A/B/C evaluation and trust progression.
+- Completed survival runs are stored locally (latest 10 records).
+- Time-limit overrun starts a pursuit phase; escape through the staff entrance receives grade B.
+
 ## 日本語 / English
 
 ---
