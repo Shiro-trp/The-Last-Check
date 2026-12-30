@@ -42,6 +42,13 @@ const enterBranchHallwayButton = $("enter-branch-hallway");
 
 const titleScreen = $("title-screen");
 const instructionsScreen = $("instructions-screen");
+const modeScreen = $("mode-screen");
+const scoreAttackScreen = $("score-attack-screen");
+const survivalModeButton = $("survival-mode-button");
+const scoreModeButton = $("score-mode-button");
+const modeBackButton = $("mode-back-button");
+const scoreBackButton = $("score-back-button");
+let selectedGameMode = "survival";
 const settingsScreen = $("settings-screen");
 
 const activityScreen = $("activity-screen");
