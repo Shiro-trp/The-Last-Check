@@ -1374,4 +1374,3 @@ body.time-over #game-viewport > #hallway-scene,
 body.time-over #game-viewport > #branch-hallway-scene { filter:brightness(.36) saturate(.55); }
 body.time-over #timer { border-color:#a52b2b; color:#ff8c82; box-shadow:0 0 14px rgba(190,35,35,.24); }
 
-.survival-alert-level { color:#ff8178; font-size:10px; letter-spacing:.7px; text-shadow:0 0 8px rgba(220,45,40,.5); }
