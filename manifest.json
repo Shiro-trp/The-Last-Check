@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "音楽室からの完退",
+  "short_name": "音楽室からの完退",
+  "description": "放課後の学校を探索し、すべての作業を終えて完退を目指す2D探索ゲーム。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#030304",
+  "theme_color": "#030304",
+  "icons": [
+    {
+      "src": "assets/Thelastcheck-icon.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
