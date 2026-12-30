@@ -2,7 +2,12 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#030304">
+  <meta name="description" content="放課後の学校を探索し、すべての作業を終えて完退を目指す2D探索ゲーム。">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/Thelastcheck-icon.png">
+  <link rel="apple-touch-icon" href="assets/Thelastcheck-icon.png">
   <title>音楽室からの完退</title>
   <style id="loading-style">
   html, body {
@@ -764,6 +769,15 @@
        JavaScript
   ========================= -->
   <script src="js/index.js"></script>
+  <script>
+    // PWA: ホーム画面へのインストールとオフライン起動
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js", { scope: "./" })
+          .catch(error => console.error("Service Worker registration failed:", error));
+      });
+    }
+  </script>
 
 </body>
 </html>
