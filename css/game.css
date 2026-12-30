@@ -1766,3 +1766,92 @@ body.game-started .game > .equipment-controls button[hidden] {
     font-size: 12px !important;
   }
 }
+
+
+/* ========================================
+   ver.0.4.0 / 操作パネル常時アクセス対応
+   3列の操作ボタンを一体化し、画面下端に固定する。
+======================================== */
+body.game-started .game {
+  overflow-y: auto !important;
+  padding-bottom: max(8px, env(safe-area-inset-bottom)) !important;
+}
+
+body.game-started .game-controls-dock {
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 11000 !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  width: 100% !important;
+  margin-top: auto !important;
+  padding: 6px 0 max(6px, env(safe-area-inset-bottom)) !important;
+  background: linear-gradient(180deg, rgba(7,10,13,.92), #070a0d 24%) !important;
+  border-top: 1px solid #55413c !important;
+  box-shadow: 0 -5px 14px rgba(0,0,0,.42) !important;
+  box-sizing: border-box !important;
+}
+
+body.game-started .game-controls-dock > .area-controls,
+body.game-started .game-controls-dock > .controls,
+body.game-started .game-controls-dock > .equipment-controls {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 38px !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+
+body.game-started .game-controls-dock > .area-controls button:not([hidden]),
+body.game-started .game-controls-dock > .controls button:not([hidden]),
+body.game-started .game-controls-dock > .equipment-controls button:not([hidden]) {
+  display: inline-flex !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  width: auto !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 4px 5px !important;
+  box-sizing: border-box !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+body.game-started .game-controls-dock button[hidden] {
+  display: none !important;
+}
+
+@media (max-height: 520px) {
+  body.game-started .game-controls-dock {
+    gap: 3px !important;
+    padding-top: 4px !important;
+  }
+  body.game-started .game-controls-dock > .area-controls,
+  body.game-started .game-controls-dock > .controls,
+  body.game-started .game-controls-dock > .equipment-controls {
+    min-height: 32px !important;
+  }
+  body.game-started .game-controls-dock > .area-controls button:not([hidden]),
+  body.game-started .game-controls-dock > .controls button:not([hidden]),
+  body.game-started .game-controls-dock > .equipment-controls button:not([hidden]) {
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    font-size: 11px !important;
+  }
+}
