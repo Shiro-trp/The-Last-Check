@@ -42,6 +42,11 @@
 
 イベントによって通常の点検作業以外のタスクが発生することもあります。タスクパネルを確認し、必要な作業をすべて完了させましょう。
 
+### ゲームモード
+
+- サバイバルモード：月曜日から日曜日までの7日間をプレイします。
+- スコアアタックモード：短時間での完退とタスク達成による高得点を目指すモードです。現在開発中です。
+
 ### 7日間サバイバル
 
 - 月曜日から日曜日まで、7日間の活動を行います。
@@ -119,6 +124,11 @@ The main events include:
 - Key Duty Event: Requires the player to lock the music room and return the key to the staff office.
 
 Some events introduce additional tasks beyond the regular facility inspections. Check the task panel and make sure all required tasks are completed.
+
+### Game Modes
+
+- Survival Mode: Play across seven days, from Monday through Sunday.
+- Score Attack Mode: Aim for a high score by completing tasks and leaving quickly. This mode is currently in development.
 
 ### 7-Day Survival Mode
 
