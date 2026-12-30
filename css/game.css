@@ -1367,3 +1367,10 @@ body.game-started .game > .equipment-controls button {
   filter: none !important;
   opacity: 1 !important;
 }
+
+
+/* ver.0.4.0 / 時間超過時はプレイシーンのみ暗転 */
+body.time-over #game-viewport > #hallway-scene,
+body.time-over #game-viewport > #branch-hallway-scene { filter:brightness(.36) saturate(.55); }
+body.time-over #game-viewport > #room { filter:brightness(.55) saturate(.65); }
+body.time-over #timer { border-color:#a52b2b; color:#ff8c82; box-shadow:0 0 14px rgba(190,35,35,.24); }
