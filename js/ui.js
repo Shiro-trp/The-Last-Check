@@ -47,30 +47,54 @@ englishButton.addEventListener("click", () => {
 function showTitle() {
   titleScreen.style.display = "flex";
   instructionsScreen.style.display = "none";
+  modeScreen.style.display = "none";
+  scoreAttackScreen.style.display = "none";
   activityScreen.style.display = "none";
   settingsScreen.style.display = "none";
-
   timerElement.hidden = true;
-
   document.body.classList.remove("game-started");
 }
 
 toInstructionsButton.addEventListener("click", () => {
   titleScreen.style.display = "none";
   settingsScreen.style.display = "none";
-  instructionsScreen.style.display = "flex";
-
+  instructionsScreen.style.display = "none";
+  scoreAttackScreen.style.display = "none";
+  modeScreen.style.display = "flex";
   timerElement.hidden = true;
+});
+
+survivalModeButton.addEventListener("click", () => {
+  selectedGameMode = "survival";
+  modeScreen.style.display = "none";
+  scoreAttackScreen.style.display = "none";
+  instructionsScreen.style.display = "flex";
+  timerElement.hidden = true;
+});
+
+scoreModeButton.addEventListener("click", () => {
+  selectedGameMode = "scoreAttack";
+  modeScreen.style.display = "none";
+  instructionsScreen.style.display = "none";
+  scoreAttackScreen.style.display = "flex";
+  timerElement.hidden = true;
+});
+
+modeBackButton.addEventListener("click", showTitle);
+
+scoreBackButton.addEventListener("click", () => {
+  scoreAttackScreen.style.display = "none";
+  modeScreen.style.display = "flex";
 });
 
 settingsButton.addEventListener("click", () => {
   titleScreen.style.display = "none";
   instructionsScreen.style.display = "none";
+  modeScreen.style.display = "none";
+  scoreAttackScreen.style.display = "none";
   settingsScreen.style.display = "flex";
-
   timerElement.hidden = true;
 });
-
 // 作戦説明 → 活動内容選択
 startButton.addEventListener("click", () => {
   instructionsScreen.style.display = "none";
@@ -100,6 +124,7 @@ function updateActivitySelection() {
 
 // 活動内容決定 → ゲーム開始
 startGameButton.addEventListener("click", () => {
+  if (selectedGameMode !== "survival") return;
   SurvivalProgress.start();
   activityScreen.style.display = "none";
   timerElement.hidden = false;
