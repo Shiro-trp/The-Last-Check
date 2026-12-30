@@ -183,10 +183,46 @@
         SETTINGS
       </button>
 
-      <p class="version">VER.0.3.0 β</p>
+      <p class="version">VER.0.4.0 β</p>
     </div>
   </section>
 
+  <!-- ========================
+       ゲームモード選択画面
+  ========================= -->
+  <section id="mode-screen" style="display:none">
+    <div class="title-content">
+      <div class="security-header"><span data-i18n="modeHeader">GAME MODE</span><span class="rec">● REC</span></div>
+      <div class="title-main">
+        <p class="incident">MISSION 001 / MODE SELECT</p>
+        <h1 data-i18n="modeTitle">ゲームモード選択</h1>
+        <p class="subtitle" data-i18n="modeSubtitle">プレイするモードを選択してください。</p>
+        <div class="red-line"></div>
+      </div>
+      <div class="mode-options">
+        <button class="mode-choice" id="survival-mode-button"><span data-i18n="survivalModeName">サバイバルモード</span><small data-i18n="survivalModeDescription">7日間を生き残り、信頼度を管理しながら完退を目指す。</small></button>
+        <button class="mode-choice" id="score-mode-button"><span data-i18n="scoreModeName">スコアアタックモード</span><small data-i18n="scoreModeDescription">制限時間内の完退とタスク達成でハイスコアを目指す。</small></button>
+      </div>
+      <button id="mode-back-button" data-i18n="back">戻る</button>
+    </div>
+  </section>
+
+  <!-- ========================
+       スコアアタック案内画面
+  ========================= -->
+  <section id="score-attack-screen" style="display:none">
+    <div class="title-content">
+      <div class="security-header"><span data-i18n="scoreHeader">SCORE ATTACK</span><span class="rec">● REC</span></div>
+      <div class="title-main">
+        <p class="incident">MISSION 001 / SCORE ATTACK</p>
+        <h1 data-i18n="scoreTitle">スコアアタック</h1>
+        <p class="subtitle" data-i18n="scoreComingSoon">このモードは現在開発中です。</p>
+        <div class="red-line"></div>
+      </div>
+      <p class="mode-notice" data-i18n="scoreNotice">難易度選択・スコア計算・ランキング機能を順次実装します。</p>
+      <button id="score-back-button" data-i18n="back">戻る</button>
+    </div>
+  </section>
   <!-- ========================
        操作説明画面
   ========================= -->
