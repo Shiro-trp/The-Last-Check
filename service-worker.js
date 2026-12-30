@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "the-last-check-pwa-v18";
+const CACHE_NAME = "the-last-check-pwa-v19";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -40,7 +40,17 @@ const APP_SHELL = [
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_SHELL))
+      .then(async cache => {
+        // 1件の画像欠落などでService Worker全体の更新が失敗しないよう個別取得する。
+        await Promise.all(APP_SHELL.map(async path => {
+          try {
+            const response = await fetch(path, { cache: "no-store" });
+            if (response && response.ok) await cache.put(path, response);
+          } catch (error) {
+            console.warn("Precache skipped:", path, error);
+          }
+        }));
+      })
       .then(() => self.skipWaiting())
   );
 });
@@ -65,22 +75,39 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  event.respondWith(
-    caches.match(request).then(cached => {
-      if (cached) return cached;
+  const isAppCode = /\\.(?:html|js|css)$/.test(url.pathname) || request.mode === "navigate";
 
-      return fetch(request).then(response => {
+  event.respondWith((async () => {
+    // HTML・JS・CSSはネットワークを優先し、更新が反映されない問題を防ぐ。
+    if (isAppCode) {
+      try {
+        const response = await fetch(request, { cache: "no-store" });
         if (response && response.ok && response.type === "basic") {
           const copy = response.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
         }
         return response;
-      }).catch(() => {
+      } catch (error) {
+        const cached = await caches.match(request);
+        if (cached) return cached;
         if (request.mode === "navigate") {
-          return caches.match("./index.html");
+          const app = await caches.match("./index.html");
+          if (app) return app;
         }
-        throw new Error("オフラインのため、このファイルを読み込めません。");
-      });
-    })
-  );
+        throw error;
+      }
+    }
+
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    try {
+      const response = await fetch(request);
+      if (response && response.ok && response.type === "basic") {
+        caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
+      }
+      return response;
+    } catch (error) {
+      throw new Error("オフラインのため、このファイルを読み込めません。");
+    }
+  })());
 });
