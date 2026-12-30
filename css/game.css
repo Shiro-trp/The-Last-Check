@@ -1019,3 +1019,107 @@
     padding: 3px 7px 4px;
   }
 }
+
+
+/* ========================================
+   ver.0.4.0 / MOBILE CONTROL VISIBILITY FIX
+   画面下部の操作ボタンを常に表示できるよう、
+   上部HUDとゲーム画面の高さ配分を調整
+======================================== */
+.game {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: max(6px, env(safe-area-inset-bottom));
+}
+
+#game-viewport {
+  flex: 1 1 0%;
+  height: 0;
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+}
+
+.game .area-controls,
+.game .controls,
+.game .equipment-controls {
+  flex: 0 0 40px;
+  min-height: 40px;
+  height: 40px;
+}
+
+.game .area-controls {
+  margin: 0 0 5px;
+}
+
+.game .controls {
+  margin: 0 0 5px;
+}
+
+.game .equipment-controls {
+  margin: 0;
+}
+
+.game .area-controls button:not([hidden]),
+.game .controls button,
+.game .equipment-controls button:not([hidden]) {
+  min-height: 40px;
+  height: 40px;
+}
+
+@media (max-height: 600px) {
+  #survival-status {
+    padding-top: 3px;
+    padding-bottom: 3px;
+    margin-bottom: 3px;
+  }
+
+  .survival-status-top {
+    min-height: 22px;
+  }
+
+  .survival-day-number {
+    font-size: 19px;
+  }
+
+  .survival-day-cell {
+    padding: 1px;
+  }
+
+  #timer {
+    min-height: 30px;
+    margin-bottom: 3px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+
+  #message {
+    min-height: 34px;
+    max-height: 42px;
+    margin-bottom: 3px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+
+  #game-viewport {
+    margin-bottom: 4px;
+  }
+
+  .game .area-controls,
+  .game .controls,
+  .game .equipment-controls {
+    flex-basis: 36px;
+    min-height: 36px;
+    height: 36px;
+  }
+
+  .game .area-controls button:not([hidden]),
+  .game .controls button,
+  .game .equipment-controls button:not([hidden]) {
+    min-height: 36px;
+    height: 36px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+}
