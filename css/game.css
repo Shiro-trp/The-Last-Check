@@ -495,3 +495,48 @@
     letter-spacing: 0;
   }
 }
+
+/* ========================================
+   ver.0.4.0 STEP 4 / 日次結果・7日間レポート
+======================================== */
+#survival-result {
+  position: fixed;
+  inset: 0;
+  z-index: 15000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-sizing: border-box;
+  padding: 24px;
+  color: #e8e5df;
+  text-align: center;
+  background: rgba(3, 4, 5, 0.96);
+  border-top: 3px solid #9b2929;
+  font-family: "Arial", "Noto Sans JP", sans-serif;
+}
+#survival-result[hidden] { display: none !important; }
+#survival-result h2 {
+  margin: 0;
+  color: #e8d8c4;
+  font-size: clamp(20px, 5vw, 28px);
+  letter-spacing: 2px;
+}
+#survival-result p {
+  max-width: 520px;
+  margin: 4px 0;
+  color: #bdb9b2;
+  line-height: 1.7;
+}
+#survival-result button {
+  min-width: 180px;
+  margin-top: 12px;
+  padding: 12px 20px;
+  color: #f0e9df;
+  background: linear-gradient(180deg, #48201e, #211111);
+  border: 1px solid #a34a42;
+  border-bottom: 3px solid #120909;
+  border-radius: 3px;
+  font-weight: 800;
+}
