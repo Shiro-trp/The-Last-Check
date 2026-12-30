@@ -62,6 +62,19 @@ const administratorWidth = 64;
 const administratorVisionRange = 180;
 const administratorEscapeRange = 320;
 
+/* 信頼ランク別の管理員性能。ランク1が最も穏やか、4が最も厳しい。 */
+function getAdministratorDifficulty() {
+  const trust = typeof SurvivalProgress !== "undefined"
+    ? SurvivalProgress.getState().trust
+    : 3;
+  const visionMultipliers = [0.7, 0.85, 1.2, 1.6, 1.6];
+  const speedMultiplier = trust >= 4 ? 1.5 : 1.0;
+  return {
+    vision: visionMultipliers[Math.max(1, Math.min(5, trust)) - 1],
+    speed: speedMultiplier
+  };
+}
+
 // 巡回ルートの目標地点
 const administratorPatrolRoute = [
   { area: "branch", x: 420 },   // 事務室前
@@ -219,7 +232,7 @@ function detectPlayer() {
       : distance < 0;
 
   const isInRange =
-    Math.abs(distance) <= administratorVisionRange;
+    Math.abs(distance) <= administratorVisionRange * getAdministratorDifficulty().vision;
 
   const detected = isInFront && isInRange;
 
@@ -240,7 +253,8 @@ function moveAdministratorAlongRoute(delta) {
   const distance = target.x - administratorX;
 
   // 到着判定
-  if (Math.abs(distance) <= administratorSpeed * delta) {
+  const patrolSpeed = administratorSpeed * getAdministratorDifficulty().speed;
+  if (Math.abs(distance) <= patrolSpeed * delta) {
     administratorX = target.x;
 
     // 次の巡回地点へ
@@ -274,7 +288,7 @@ function moveAdministratorAlongRoute(delta) {
   // 目標地点へ移動
   administratorX +=
     administratorFacing *
-    administratorSpeed *
+    patrolSpeed *
     delta;
 }
 
@@ -379,7 +393,7 @@ if (!isPlayerInAdministratorArea()) {
       // プレイヤーへ移動
       administratorX +=
         administratorFacing *
-        administratorChaseSpeed *
+        administratorChaseSpeed * getAdministratorDifficulty().speed *
         delta;
 
       // 端で止める
