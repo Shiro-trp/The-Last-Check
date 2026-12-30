@@ -54,7 +54,7 @@ function showTitle() {
   activityScreen.style.display = "none";
   settingsScreen.style.display = "none";
   timerElement.hidden = true;
-  document.body.classList.remove("game-started");
+  document.body.classList.remove("game-started", "time-over", "staff-exit-route");
 }
 
 toInstructionsButton.addEventListener("click", () => {
