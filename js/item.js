@@ -23,7 +23,7 @@ function getItemIconSvg(id) {
 ======================================== */
 
 // アイテムを追加
-function addItem(id, nameKey, icon) {
+function addItem(id, nameKey) {
   // すでに所持している場合
   if (inventoryItems.some(item => item.id === id)) {
     return false;
@@ -37,8 +37,7 @@ function addItem(id, nameKey, icon) {
 
   inventoryItems.push({
     id,
-    nameKey,
-    icon
+    nameKey
   });
 
   renderInventory();
