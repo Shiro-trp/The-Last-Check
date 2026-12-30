@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "the-last-check-pwa-v3";
+const CACHE_NAME = "the-last-check-pwa-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
