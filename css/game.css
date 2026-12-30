@@ -951,3 +951,8 @@
 @media (prefers-reduced-motion: reduce) {
   .game::before { display: none; }
 }
+
+/* hidden属性の標準動作をタイマー装飾より優先 */
+#timer[hidden] {
+  display: none !important;
+}
