@@ -53,9 +53,9 @@ const SurvivalProgress = (() => {
     const top = makeElement("div", "survival-status-top");
     const day = makeElement("div", "survival-day-label");
     day.append(
-      makeElement("span", "survival-day-caption", english ? "DAY" : "第"),
+      makeElement("span", "survival-day-caption", english ? "DAY" : ""),
       makeElement("strong", "survival-day-number", String(state.day)),
-      makeElement("span", "survival-day-total", english ? "/ 7" : "日目 / 7日間")
+      makeElement("span", "survival-day-total", english ? "/ 7" : "日目 / 全7日間")
     );
     const trust = makeElement("div", "survival-trust",
       (english ? "TRUST " : "信頼度 ") + state.trust + " / 5");
