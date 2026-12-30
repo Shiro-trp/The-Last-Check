@@ -69,6 +69,8 @@ const TEXT = {
     returnToHallway: "教室棟へ戻る",
     enterStaffEntrance: "職員玄関に入る",
     enterStaffOffice: "事務室に入る",
+    enterStaffEntrance: "職員玄関へ向かう",
+    staffEntranceExitMessage: "職員玄関に到着した。ここから完退しよう。",
     returnToBranchHallway: "管理棟へ戻る",
     exitSchool: "玄関から完退する",
 
@@ -227,6 +229,8 @@ const TEXT = {
     returnToHallway: "Return to Main Hallway",
     enterStaffEntrance: "Enter Staff Entrance",
     enterStaffOffice: "Enter Administrative Office",
+    enterStaffEntrance: "Go to Staff Entrance",
+    staffEntranceExitMessage: "You reached the staff entrance. Leave the school from here.",
     returnToBranchHallway: "Return to Branch Hallway",
     exitSchool: "Leave through the Entrance",
 
