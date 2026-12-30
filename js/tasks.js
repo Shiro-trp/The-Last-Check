@@ -118,9 +118,9 @@ function completeTask(taskGroup, taskId) {
     完退条件の判定
 ======================================== */
 
-function canCompleteExit() {
-  // 不備が残っている場合
-  if (countAllIssues() > 0) return false;
+function canCompleteExit(allowRemainingIssues = false) {
+  // 日次の完退判定では、残存する不備を評価に反映するため許可できる。
+  if (!allowRemainingIssues && countAllIssues() > 0) return false;
 
   // 楽器の片付けが未完了の場合
   if (!todayTasks.instrumentCleanup) return false;
