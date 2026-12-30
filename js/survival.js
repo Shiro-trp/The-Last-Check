@@ -231,6 +231,11 @@ const SurvivalProgress = (() => {
 
   function beginSurvivalDay() {
     restartGame();
+
+    // restartGame() は通常の再プレイ用に活動選択画面を表示するため、
+    // サバイバルの翌日開始では必ずゲーム画面へ切り替える。
+    activityScreen.style.display = "none";
+
     room.hidden = false;
     hallwayScene.hidden = true;
     branchHallwayScene.hidden = true;
