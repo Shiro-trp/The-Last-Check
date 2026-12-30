@@ -4,7 +4,7 @@
    ver.0.4.0 / 7日間サバイバル進行管理
 ======================================== */
 const SurvivalProgress = (() => {
-  const state = { day: 1, trust: 3, grades: [], times: [], active: false, finished: false };
+  const state = { day: 1, trust: 3, grades: [], times: [], active: false, finished: false, dayRecorded: false };
   const points = { S: 4, A: 3, B: 2, C: 1 };
 
   function finalGrade(total) {
@@ -43,8 +43,18 @@ const SurvivalProgress = (() => {
     const summary = document.createElement("p");
     summary.textContent = detail + "｜評価 " + grade + "｜信頼度 " + state.trust + " / 5";
     const record = document.createElement("p");
-    record.textContent = "記録：" + state.grades.join(" / ") +
-      (state.day >= 7 && state.trust < 5 ? "｜合計 " + total + "点｜最終評価 " + finalGrade(total) : "");
+    const weekdays = ["月", "火", "水", "木", "金", "土", "日"];
+    const history = state.grades.map((value, index) =>
+      weekdays[index] + "： " + value
+    ).join("　｜　");
+    record.textContent = "週間記録：" + history +
+      (state.day >= 7 && state.trust < 5 ? "｜合計 " + total + " / 28点｜最終評価 " + finalGrade(total) : "");
+    const timeRecord = document.createElement("p");
+    const remaining = state.times[state.times.length - 1] || 0;
+    const elapsed = Math.max(0, 300 - remaining);
+    timeRecord.textContent = "今回の所要時間：" +
+      String(Math.floor(elapsed / 60)).padStart(2, "0") + ":" +
+      String(elapsed % 60).padStart(2, "0");
     const next = document.createElement("button");
     next.type = "button";
     next.textContent = state.finished ? "タイトルへ戻る" : "次の日へ";
@@ -52,17 +62,18 @@ const SurvivalProgress = (() => {
       panel.hidden = true;
       if (state.finished) {
         state.day = 1; state.trust = 3; state.grades = []; state.times = [];
-        state.active = false; state.finished = false;
+        state.active = false; state.finished = false; state.dayRecorded = false;
         const status = document.getElementById("survival-status");
         if (status) status.remove();
         showTitle();
       } else {
         state.day++;
+        state.dayRecorded = false;
         restartGame();
-        startGameButton.click();
+        // 次の日は活動内容を改めて選択してから開始する。
       }
     });
-    panel.append(heading, summary, record, next);
+    panel.append(heading, summary, record, timeRecord, next);
     panel.hidden = false;
     restartButton.hidden = true;
   }
@@ -82,13 +93,14 @@ const SurvivalProgress = (() => {
   function start() {
     if (!state.active) {
       state.day = 1; state.trust = 3; state.grades = []; state.times = [];
-      state.active = true; state.finished = false;
+      state.active = true; state.finished = false; state.dayRecorded = false;
     }
     updateStatus();
   }
 
   function record(grade, detail) {
-    if (!state.active || state.finished || state.grades.length >= 7) return;
+    if (!state.active || state.finished || state.dayRecorded || state.grades.length >= 7) return;
+    state.dayRecorded = true;
     state.grades.push(grade);
     state.times.push(Math.max(0, remainingSeconds));
     updateTrust(grade);
