@@ -300,4 +300,4 @@ applyLanguage();
 updateTaskUI();
 showTitle();
 
-addItem("flashlight", "flashlightName", "🔦");
+addItem("flashlight", "flashlightName");
