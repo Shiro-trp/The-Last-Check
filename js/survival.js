@@ -1,0 +1,89 @@
+"use strict";
+
+/* ========================================
+   ver.0.4.0 / 7日間サバイバル進行管理
+======================================== */
+const SurvivalProgress = (() => {
+  const state = { day: 1, trust: 3, grades: [], times: [], active: false, finished: false };
+  const points = { S: 4, A: 3, B: 2, C: 1 };
+
+  function finalGrade(total) {
+    if (total === 28) return "S";
+    if (total >= 26) return "A+";
+    if (total >= 23) return "A";
+    if (total >= 21) return "A-";
+    if (total >= 18) return "B+";
+    if (total >= 14) return "B";
+    if (total >= 11) return "B-";
+    return "C";
+  }
+
+  function updateTrust(grade) {
+    if (grade === "S") state.trust = Math.max(1, state.trust - 1);
+    else if (grade === "B") state.trust = Math.min(5, state.trust + 1);
+    else if (grade === "C") {
+      state.trust = state.trust === 1 ? 3 :
+        state.trust === 2 ? 4 : Math.min(5, state.trust + 2);
+    }
+  }
+
+  function showResult(grade, detail) {
+    const total = state.grades.reduce((sum, value) => sum + points[value], 0);
+    let panel = document.getElementById("survival-result");
+    if (!panel) {
+      panel = document.createElement("section");
+      panel.id = "survival-result";
+      panel.setAttribute("role", "dialog");
+      panel.setAttribute("aria-live", "polite");
+      document.querySelector(".game").appendChild(panel);
+    }
+    panel.replaceChildren();
+    const heading = document.createElement("h2");
+    heading.textContent = state.finished ? "7日間の活動終了" : "DAY " + state.day + " / DAILY REPORT";
+    const summary = document.createElement("p");
+    summary.textContent = detail + "｜評価 " + grade + "｜信頼度 " + state.trust + " / 5";
+    const record = document.createElement("p");
+    record.textContent = "記録：" + state.grades.join(" / ") +
+      (state.finished ? "｜合計 " + total + "点｜最終評価 " + finalGrade(total) : "");
+    const next = document.createElement("button");
+    next.type = "button";
+    next.textContent = state.finished ? "タイトルへ戻る" : "次の日へ";
+    next.addEventListener("click", () => {
+      panel.hidden = true;
+      if (state.finished) {
+        state.day = 1; state.trust = 3; state.grades = []; state.times = [];
+        state.active = false; state.finished = false;
+        showTitle();
+      } else {
+        state.day++;
+        restartGame();
+        startGameButton.click();
+      }
+    });
+    panel.append(heading, summary, record, next);
+    panel.hidden = false;
+    restartButton.hidden = true;
+  }
+
+  function start() {
+    if (!state.active) {
+      state.day = 1; state.trust = 3; state.grades = []; state.times = [];
+      state.active = true; state.finished = false;
+    }
+  }
+
+  function record(grade, detail) {
+    if (!state.active || state.finished || state.grades.length >= 7) return;
+    state.grades.push(grade);
+    state.times.push(Math.max(0, remainingSeconds));
+    updateTrust(grade);
+    if (state.day >= 7 || state.trust >= 5) state.finished = true;
+    showResult(grade, detail);
+  }
+
+  function getState() {
+    return { ...state, grades: [...state.grades], times: [...state.times] };
+  }
+
+  return { start, record, getState };
+})();
