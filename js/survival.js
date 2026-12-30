@@ -4,7 +4,9 @@
    ver.0.4.0 / 7日間サバイバル進行管理
 ======================================== */
 const SurvivalProgress = (() => {
-  const state = { day: 1, trust: 3, grades: [], times: [], active: false, finished: false, dayRecorded: false };
+  const state = { day: 1, trust: 3, grades: [], times: [], active: false, finished: false, dayRecorded: false, historySaved: false };
+  const HISTORY_KEY = "the-last-check-survival-history-v1";
+  const HISTORY_LIMIT = 10;
   const points = { S: 4, A: 3, B: 2, C: 1 };
 
   function finalGrade(total) {
@@ -25,6 +27,55 @@ const SurvivalProgress = (() => {
       state.trust = state.trust === 1 ? 3 :
         state.trust === 2 ? 4 : state.trust === 3 ? 4 : 5;
     }
+  }
+
+  function readHistory() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+      return Array.isArray(saved) ? saved.filter(item => item && Array.isArray(item.grades) && typeof item.total === "number").slice(0, HISTORY_LIMIT) : [];
+    } catch (error) { return []; }
+  }
+  function saveCompletedRun() {
+    if (!state.finished || state.historySaved) return;
+    const total = state.grades.reduce((sum, value) => sum + (points[value] || 0), 0);
+    const completedWeek = state.day >= 7 && state.trust < 5;
+    const record = { date: new Date().toISOString(), grades: [...state.grades], times: [...state.times], total, trust: state.trust, result: state.trust >= 5 ? "GAME OVER" : "COMPLETE", finalGrade: completedWeek ? finalGrade(total) : null };
+    try {
+      const history = readHistory();
+      history.unshift(record);
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, HISTORY_LIMIT)));
+    } catch (error) { /* ストレージ非対応でもプレイを継続する。 */ }
+    state.historySaved = true;
+  }
+  function renderHistory() {
+    const container = document.getElementById("survival-record-history");
+    if (!container) return;
+    container.replaceChildren();
+    const english = currentLanguage === "en";
+    const history = readHistory();
+    const heading = document.createElement("h2");
+    heading.textContent = english ? "SURVIVAL RECORDS" : "サバイバル記録";
+    container.append(heading);
+    if (!history.length) {
+      const empty = document.createElement("p");
+      empty.className = "survival-record-empty";
+      empty.textContent = english ? "No completed runs saved yet." : "保存されたプレイ記録はまだありません。";
+      container.append(empty);
+      return;
+    }
+    history.forEach(record => {
+      const row = document.createElement("article");
+      row.className = "survival-record-row";
+      const date = document.createElement("time");
+      const parsed = new Date(record.date);
+      date.textContent = Number.isNaN(parsed.getTime()) ? (english ? "Unknown date" : "日時不明") : parsed.toLocaleString(english ? "en-US" : "ja-JP", { dateStyle: "short", timeStyle: "short" });
+      const summary = document.createElement("strong");
+      summary.textContent = record.finalGrade ? (english ? "7-DAY " : "7日間 ") + record.finalGrade : (record.result === "GAME OVER" ? (english ? "GAME OVER" : "ゲームオーバー") : (english ? "RUN ENDED" : "途中終了"));
+      const detail = document.createElement("span");
+      detail.textContent = (english ? "Score " : "得点 ") + record.total + " / 28　" + (english ? "Trust " : "信頼度 ") + record.trust + " / 5　" + record.grades.join("・");
+      row.append(date, summary, detail);
+      container.append(row);
+    });
   }
 
   function makeElement(tag, className, text) {
@@ -173,7 +224,7 @@ const SurvivalProgress = (() => {
       panel.hidden = true;
       if (state.finished) {
         state.day = 1; state.trust = 3; state.grades = []; state.times = [];
-        state.active = false; state.finished = false; state.dayRecorded = false;
+        state.active = false; state.finished = false; state.dayRecorded = false; state.historySaved = false;
         const status = document.getElementById("survival-status");
         if (status) status.remove();
         showTitle();
@@ -275,7 +326,7 @@ const SurvivalProgress = (() => {
   function start() {
     if (!state.active) {
       state.day = 1; state.trust = 3; state.grades = []; state.times = [];
-      state.active = true; state.finished = false; state.dayRecorded = false;
+      state.active = true; state.finished = false; state.dayRecorded = false; state.historySaved = false;
     }
     updateStatus();
     showDayIntro();
@@ -288,17 +339,19 @@ const SurvivalProgress = (() => {
     state.times.push(Math.max(0, remainingSeconds));
     updateTrust(grade);
     if (state.day >= 7 || state.trust >= 5) state.finished = true;
+    saveCompletedRun();
     updateStatus();
     showResult(grade, detail);
   }
 
   function refresh() {
     if (state.active) updateStatus();
+    renderHistory();
   }
 
   function getState() {
     return { ...state, grades: [...state.grades], times: [...state.times] };
   }
 
-  return { start, record, refresh, getState };
+  return { start, record, refresh, getState, renderHistory };
 })();
