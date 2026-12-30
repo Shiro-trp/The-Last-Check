@@ -1407,3 +1407,76 @@ body.game-started #game-viewport {
     max-height: 150px;
   }
 }
+
+
+/* ver.0.4.0 / FINAL CONTROL VISIBILITY GUARD
+   ゲーム開始後、下部3列の操作領域を常時確保する。
+   hidden属性のボタンだけは従来どおり非表示にする。
+*/
+body.game-started .game > .area-controls,
+body.game-started .game > .controls,
+body.game-started .game > .equipment-controls {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  min-height: 42px !important;
+  height: 42px !important;
+  max-height: 42px !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  position: relative !important;
+  z-index: 40 !important;
+}
+
+body.game-started .game > .area-controls,
+body.game-started .game > .equipment-controls {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 42px;
+}
+
+body.game-started .game > .controls {
+  gap: 8px;
+}
+
+body.game-started .game > .area-controls button:not([hidden]),
+body.game-started .game > .controls button:not([hidden]),
+body.game-started .game > .equipment-controls button:not([hidden]) {
+  display: block !important;
+  min-width: 0;
+  min-height: 42px !important;
+  height: 42px !important;
+  max-height: 42px !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 41;
+}
+
+body.game-started .game > .area-controls button[hidden],
+body.game-started .game > .equipment-controls button[hidden],
+body.game-started .game > .controls button[hidden] {
+  display: none !important;
+}
+
+@media (max-height: 600px) {
+  body.game-started .game > .area-controls,
+  body.game-started .game > .controls,
+  body.game-started .game > .equipment-controls {
+    min-height: 38px !important;
+    height: 38px !important;
+    max-height: 38px !important;
+  }
+  body.game-started .game > .area-controls,
+  body.game-started .game > .equipment-controls {
+    grid-template-rows: 38px;
+  }
+  body.game-started .game > .area-controls button:not([hidden]),
+  body.game-started .game > .controls button:not([hidden]),
+  body.game-started .game > .equipment-controls button:not([hidden]) {
+    min-height: 38px !important;
+    height: 38px !important;
+    max-height: 38px !important;
+  }
+}
