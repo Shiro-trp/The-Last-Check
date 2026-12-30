@@ -123,7 +123,7 @@ const TEXT = {
 
     // ゲーム結果
     success: "🎉 完退成功！お疲れさま！",
-    timeoutMessage: "時間切れ！3分以内に完退できなかった……。",
+    timeoutMessage: "制限時間終了！そのまま完退を目指そう。",
     administratorCaught: "管理員さんに捕まってしまった……。今回の完退は失敗だ。",
     administratorWarning: "見つかった！",
 
@@ -270,7 +270,7 @@ const TEXT = {
 
     // Game results
     success: "🎉 INSPECTION COMPLETE! Well done!",
-    timeoutMessage: "TIME'S UP! You couldn't leave within 3 minutes.",
+    timeoutMessage: "TIME LIMIT EXCEEDED. Keep going and try to leave.",
     administratorCaught: "The administrator caught you! You failed to leave school successfully.",
     administratorWarning: "I've spotted you!",
 
