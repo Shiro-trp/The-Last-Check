@@ -1,5 +1,7 @@
 "use strict";
 
+let timeLimitExceeded = false;
+
 /* ========================================
     タイマー
 ======================================== */
@@ -32,6 +34,7 @@ function startTimer() {
   stopTimer();
 
   remainingSeconds = TIME_LIMIT;
+  timeLimitExceeded = false;
   updateTimerDisplay();
 
   timerInterval = setInterval(() => {
@@ -83,30 +86,15 @@ function hideGameButtons() {
 }
 
 function failByTimeout() {
-  if (gameFinished) return;
+  if (gameFinished || timeLimitExceeded) return;
 
-  gameFinished = true;
-
-  stopMoving();
-  stopHallMoving();
+  timeLimitExceeded = true;
   stopTimer();
-
-  if (actionTimer !== null) {
-    clearTimeout(actionTimer);
-    actionTimer = null;
-  }
-
-  isBusy = false;
-  selectedEquipment = null;
-
+  remainingSeconds = 0;
+  updateTimerDisplay();
+  timerElement.classList.add("time-warning");
   setMessage("timeoutMessage");
-
-  result.hidden = true;
-  hideGameButtons();
-
-  restartButton.hidden = false;
 }
-
 function failByAdministrator() {
   if (gameFinished) return;
 
