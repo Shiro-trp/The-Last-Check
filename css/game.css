@@ -730,3 +730,224 @@
 @media (prefers-reduced-motion: reduce) {
   .survival-intro-kicker,.survival-intro-day,.survival-intro-weekday,.survival-intro-message,#survival-result .survival-day-start { animation:none !important; }
 }
+
+
+/* ========================================
+   ver.0.4.0 / SURVIVAL HORROR FIELD HUD
+   画面密度・タイマー位置・監視端末の質感を統一
+======================================== */
+.game {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 0 0 max(8px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse at 50% 34%, rgba(39, 48, 57, .34), transparent 58%),
+    linear-gradient(180deg, #111820 0%, #090d12 100%);
+  isolation: isolate;
+}
+
+.game::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  pointer-events: none;
+  opacity: .12;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 3px,
+    rgba(220, 225, 225, .07) 4px
+  );
+}
+
+#survival-status {
+  flex: 0 0 auto;
+  gap: 5px;
+  margin: 0 0 7px;
+  padding: 7px 9px 6px;
+  border: 1px solid #57302f;
+  border-top: 2px solid #9a3934;
+  border-bottom: 2px solid #321b1b;
+  background:
+    linear-gradient(110deg, rgba(28, 20, 21, .99), rgba(11, 14, 17, .99) 52%, rgba(25, 19, 20, .99));
+  box-shadow:
+    0 4px 13px rgba(0,0,0,.48),
+    inset 0 1px rgba(255,255,255,.06);
+}
+
+.survival-status-top {
+  min-height: 27px;
+}
+
+.survival-day-number {
+  font-size: 23px;
+  text-shadow: 0 0 9px rgba(194, 59, 49, .48);
+}
+
+.survival-trust {
+  padding: 4px 7px;
+  color: #d5c4a4;
+  background: rgba(0,0,0,.28);
+  border-left: 2px solid #8e3934;
+  font-size: 10px;
+}
+
+.survival-week-track {
+  gap: 3px;
+}
+
+.survival-day-cell {
+  padding: 3px 1px;
+  background: linear-gradient(180deg, #171b1e, #0b0e10);
+  border-color: #343638;
+}
+
+.survival-day-cell.current {
+  border-color: #b44a40;
+  box-shadow: inset 0 0 10px rgba(150,35,30,.16);
+}
+
+.survival-current-evaluation {
+  padding-top: 4px;
+}
+
+#timer {
+  position: relative;
+  z-index: 30;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 39px;
+  margin: 0 0 7px;
+  padding: 5px 12px;
+  color: #e7e2d9;
+  text-align: left;
+  background:
+    linear-gradient(90deg, rgba(49, 19, 19, .98), rgba(17, 19, 21, .98) 42%, rgba(17, 19, 21, .98));
+  border: 1px solid #59403a;
+  border-left: 3px solid #b33e36;
+  border-radius: 2px;
+  box-shadow: 0 3px 9px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.04);
+  font-size: clamp(15px, 4vw, 19px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 8px rgba(0,0,0,.9);
+}
+
+#timer::before {
+  content: "TIME LIMIT";
+  color: #a88e82;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+}
+
+#timer.time-warning {
+  color: #ff7770;
+  border-color: #b82e28;
+  background: linear-gradient(90deg, #4a1715, #1c1011 60%);
+}
+
+#message {
+  flex: 0 0 auto;
+  min-height: 0;
+  margin: 0 0 7px;
+  padding: 6px 9px;
+  color: #bdb8ae;
+  background: rgba(5, 8, 10, .78);
+  border: 1px solid rgba(107, 111, 112, .36);
+  border-left: 2px solid #77736a;
+  font-size: 11px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+#game-viewport {
+  flex: 1 1 auto;
+  min-height: 210px;
+  max-height: min(43dvh, 390px);
+  height: auto;
+  margin: 0 0 8px;
+  overflow: hidden;
+  border: 3px solid #62503d;
+  border-radius: 5px;
+  background: #111619;
+  box-shadow:
+    0 0 0 1px rgba(205, 174, 124, .22),
+    0 7px 18px rgba(0,0,0,.5),
+    inset 0 0 20px rgba(0,0,0,.35);
+}
+
+#task-panel {
+  top: 7px;
+  right: 7px;
+}
+
+.game .area-controls {
+  flex: 0 0 auto;
+  margin: 0 0 7px;
+  height: 44px;
+}
+
+.game .area-controls button:not([hidden]) {
+  height: 44px;
+  min-height: 44px;
+}
+
+.game .controls {
+  flex: 0 0 auto;
+  margin: 0 0 7px;
+  height: 44px;
+}
+
+.game .controls button {
+  height: 44px;
+  min-height: 44px;
+}
+
+.game .equipment-controls {
+  flex: 0 0 auto;
+  margin: 0;
+  height: 44px;
+}
+
+.game .equipment-controls button:not([hidden]) {
+  height: 44px;
+  min-height: 44px;
+}
+
+.game .area-controls button,
+.game .controls button,
+.game .equipment-controls button {
+  border-radius: 2px;
+  background:
+    linear-gradient(180deg, #303538 0%, #1b2023 48%, #101416 100%);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.08),
+    inset 0 -1px rgba(0,0,0,.65),
+    0 3px 7px rgba(0,0,0,.38);
+  letter-spacing: .8px;
+}
+
+@media (max-height: 720px) {
+  #survival-status { padding: 5px 7px 4px; gap: 3px; }
+  .survival-day-cell { padding: 2px 1px; }
+  #timer { min-height: 34px; margin-bottom: 5px; }
+  #message { margin-bottom: 5px; padding: 4px 7px; }
+  #game-viewport { max-height: 38dvh; min-height: 185px; }
+  .game .area-controls,
+  .game .controls,
+  .game .equipment-controls { margin-bottom: 5px; height: 40px; }
+  .game .area-controls button:not([hidden]),
+  .game .controls button,
+  .game .equipment-controls button:not([hidden]) { height: 40px; min-height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game::before { display: none; }
+}
