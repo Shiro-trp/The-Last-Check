@@ -27,6 +27,64 @@ const SurvivalProgress = (() => {
     }
   }
 
+  function makeElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  function updateStatus() {
+    let status = document.getElementById("survival-status");
+    if (!status) {
+      status = document.createElement("section");
+      status.id = "survival-status";
+      status.setAttribute("aria-label", currentLanguage === "en" ? "Survival progress" : "サバイバル進行状況");
+      const game = document.querySelector(".game");
+      if (game) game.prepend(status);
+    }
+    status.replaceChildren();
+
+    const english = currentLanguage === "en";
+    const weekdays = english
+      ? ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
+      : ["月", "火", "水", "木", "金", "土", "日"];
+
+    const top = makeElement("div", "survival-status-top");
+    const day = makeElement("div", "survival-day-label");
+    day.append(
+      makeElement("span", "survival-day-caption", english ? "DAY" : "第"),
+      makeElement("strong", "survival-day-number", String(state.day)),
+      makeElement("span", "survival-day-total", english ? "/ 7" : "日目 / 7日間")
+    );
+    const trust = makeElement("div", "survival-trust",
+      (english ? "TRUST " : "信頼度 ") + state.trust + " / 5");
+    top.append(day, trust);
+
+    const track = makeElement("div", "survival-week-track");
+    track.setAttribute("aria-label", english ? "Seven-day grade record" : "7日間の完退評価");
+    for (let i = 0; i < 7; i++) {
+      const item = makeElement("div", "survival-day-cell");
+      if (i + 1 === state.day && !state.dayRecorded) item.classList.add("current");
+      if (state.grades[i]) item.classList.add("recorded", "grade-" + state.grades[i].toLowerCase().replace("+", "plus").replace("-", "minus"));
+      if (state.day > i + 1) item.classList.add("past");
+      item.append(
+        makeElement("span", "survival-cell-day", weekdays[i]),
+        makeElement("strong", "survival-cell-grade", state.grades[i] || (i + 1 === state.day ? "●" : "—"))
+      );
+      track.append(item);
+    }
+
+    const latest = state.grades[state.day - 1];
+    const evaluation = makeElement("div", "survival-current-evaluation");
+    evaluation.append(
+      makeElement("span", "survival-evaluation-caption", english ? "TODAY'S CLEAR GRADE" : "本日の完退評価"),
+      makeElement("strong", latest ? "survival-evaluation-grade grade-" + latest.toLowerCase() : "survival-evaluation-pending",
+        latest || (english ? "PENDING" : "未確定"))
+    );
+    status.append(top, track, evaluation);
+  }
+
   function showResult(grade, detail) {
     const total = state.grades.reduce((sum, value) => sum + points[value], 0);
     let panel = document.getElementById("survival-result");
@@ -38,42 +96,76 @@ const SurvivalProgress = (() => {
       document.querySelector(".game").appendChild(panel);
     }
     panel.replaceChildren();
+    panel.className = "survival-result-overlay";
+
     const english = currentLanguage === "en";
-    const heading = document.createElement("h2");
-    heading.textContent = state.trust >= 5
-      ? "GAME OVER"
-      : state.day >= 7
+    const isFinal = state.finished && state.day >= 7 && state.trust < 5;
+    const isGameOver = state.trust >= 5;
+    const headingText = isGameOver
+      ? (english ? "GAME OVER" : "ゲームオーバー")
+      : isFinal
         ? (english ? "7-DAY RUN COMPLETE" : "7日間の活動終了")
-        : "DAY " + state.day + " / DAILY REPORT";
-    const summary = document.createElement("p");
+        : (english ? "DAY " + state.day + " COMPLETE" : "第" + state.day + "日目 完退");
+
+    const header = makeElement("div", "survival-result-header");
+    header.append(
+      makeElement("span", "survival-result-kicker", english ? "SURVIVAL REPORT / DAILY RECORD" : "SURVIVAL REPORT / 日次記録"),
+      makeElement("h2", "survival-result-heading", headingText)
+    );
+
+    const gradePanel = makeElement("div", "survival-grade-reveal");
+    gradePanel.append(
+      makeElement("span", "survival-grade-caption", english ? "CLEAR EVALUATION" : "完退評価"),
+      makeElement("strong", "survival-grade-value grade-" + grade.toLowerCase(), grade),
+      makeElement("span", "survival-grade-subtitle",
+        ({S: english ? "PERFECT CLEAR" : "不備なし・時間内完退",
+          A: english ? "CLEAR WITH ISSUES" : "不備あり・時間内完退",
+          B: english ? "TIME LIMIT EXCEEDED" : "時間超過後に完退",
+          C: english ? "CAUGHT BY SECURITY" : "管理員さんに発見"} )[grade])
+    );
+
+    const trustLine = makeElement("p", "survival-result-detail",
+      (english ? "TRUST LEVEL  " : "信頼度  ") + state.trust + " / 5");
+    const explanation = makeElement("p", "survival-result-explanation");
     const englishDetails = {
       S: "All issues resolved; exited within the time limit.",
       A: "Exited within the time limit with unresolved issues.",
       B: "Exited after the time limit.",
       C: "Caught by the administrator."
     };
-    summary.textContent = english
-      ? englishDetails[grade] + " | Grade " + grade + " | Trust " + state.trust + " / 5"
-      : detail + "｜評価 " + grade + "｜信頼度 " + state.trust + " / 5";
-    const record = document.createElement("p");
-    const weekdays = english
-      ? ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-      : ["月", "火", "水", "木", "金", "土", "日"];
-    const history = state.grades.map((value, index) =>
-      weekdays[index] + (english ? ": " : "： ") + value
-    ).join(english ? " | " : "　｜　");
-    record.textContent = (english ? "WEEKLY RECORD: " : "週間記録：") + history +
-      (state.day >= 7 && state.trust < 5
-        ? (english
-          ? " | TOTAL " + total + " / 28 | FINAL GRADE " + finalGrade(total)
-          : "｜合計 " + total + " / 28点｜最終評価 " + finalGrade(total))
-        : "");
+    explanation.textContent = english ? englishDetails[grade] : detail;
 
-    const next = document.createElement("button");
+    const historyTitle = makeElement("h3", "survival-history-title", english ? "WEEKLY RECORD" : "週間完退記録");
+    const weekdays = english
+      ? ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
+      : ["月", "火", "水", "木", "金", "土", "日"];
+    const history = makeElement("div", "survival-result-history");
+    for (let i = 0; i < 7; i++) {
+      const item = makeElement("div", "survival-history-day" + (i + 1 === state.day ? " active" : ""));
+      item.append(
+        makeElement("span", "survival-history-weekday", weekdays[i]),
+        makeElement("strong", state.grades[i] ? "grade-" + state.grades[i].toLowerCase() : "grade-empty", state.grades[i] || "—")
+      );
+      history.append(item);
+    }
+
+    panel.append(header, gradePanel, trustLine, explanation, historyTitle, history);
+
+    if (isFinal) {
+      const final = makeElement("div", "survival-final-summary");
+      final.append(
+        makeElement("span", "survival-final-caption", english ? "FINAL EVALUATION" : "7日間の最終評価"),
+        makeElement("strong", "survival-final-grade", finalGrade(total)),
+        makeElement("span", "survival-final-points", (english ? "TOTAL SCORE  " : "合計得点  ") + total + " / 28")
+      );
+      panel.append(final);
+    }
+
+    const next = makeElement("button", "survival-result-next",
+      state.finished
+        ? (english ? "RETURN TO TITLE" : "タイトルへ戻る")
+        : (english ? "PROCEED TO NEXT DAY" : "翌日へ進む"));
     next.type = "button";
-    next.textContent = state.finished
-      ? (currentLanguage === "en" ? "RETURN TO TITLE" : "タイトルへ戻る")
-      : (currentLanguage === "en" ? "NEXT DAY" : "次の日へ");
     next.addEventListener("click", () => {
       panel.hidden = true;
       if (state.finished) {
@@ -85,35 +177,13 @@ const SurvivalProgress = (() => {
       } else {
         state.day++;
         state.dayRecorded = false;
+        updateStatus();
         restartGame();
-        // 次の日は活動内容を改めて選択してから開始する。
       }
     });
-    panel.append(heading, summary, record);
-    if (state.day >= 7 && state.trust < 5) {
-      const final = document.createElement("p");
-      final.className = "survival-final-grade";
-      final.textContent = finalGrade(total);
-      panel.append(final);
-    }
     panel.append(next);
     panel.hidden = false;
     restartButton.hidden = true;
-  }
-
-  function updateStatus() {
-    let status = document.getElementById("survival-status");
-    if (!status) {
-      status = document.createElement("div");
-      status.id = "survival-status";
-      const game = document.querySelector(".game");
-      if (game) game.prepend(status);
-    }
-    const weekdays = currentLanguage === "en"
-      ? ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"]
-      : ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"];
-    status.textContent = "DAY " + state.day + " / 7　" + weekdays[state.day - 1] +
-      (currentLanguage === "en" ? "　|　TRUST " : "　｜　信頼度 ") + state.trust + " / 5";
   }
 
   function start() {
@@ -135,9 +205,13 @@ const SurvivalProgress = (() => {
     showResult(grade, detail);
   }
 
+  function refresh() {
+    if (state.active) updateStatus();
+  }
+
   function getState() {
     return { ...state, grades: [...state.grades], times: [...state.times] };
   }
 
-  return { start, record, getState };
+  return { start, record, refresh, getState };
 })();
