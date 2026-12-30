@@ -50,12 +50,26 @@ enterClassroomButton.textContent = t(
 );
     
     enterBranchHallwayButton.hidden = !nearBranchHallway;
-    exitSchoolButton.hidden = !atExit;
+    exitSchoolButton.hidden = timeLimitExceeded || !atExit;
 
     enterStaffOfficeButton.hidden = true;
+    enterStaffEntranceButton.hidden = true;
     returnToBranchHallwayButton.hidden = true;
 
     returnToHallwayButton.hidden = true;
+    return;
+  }
+
+  // 職員玄関
+  if (inStaffEntrance) {
+    enterStaffEntranceButton.hidden = true;
+    enterStaffOfficeButton.hidden = true;
+    returnToBranchHallwayButton.hidden = true;
+    enterHallwayButton.hidden = true;
+    enterClassroomButton.hidden = true;
+    enterBranchHallwayButton.hidden = true;
+    returnToHallwayButton.hidden = true;
+    exitSchoolButton.hidden = !timeLimitExceeded;
     return;
   }
 
@@ -86,7 +100,9 @@ enterClassroomButton.textContent = t(
       branchHallPlayer.offsetWidth / 2;
 
     const nearStaffOffice = Math.abs(center - 542) < 75;
-    enterStaffOfficeButton.hidden = !nearStaffOffice;
+    const nearStaffEntrance = Math.abs(center - 300) < 75;
+    enterStaffOfficeButton.hidden = timeLimitExceeded || !nearStaffOffice;
+    enterStaffEntranceButton.hidden = !timeLimitExceeded || !nearStaffEntrance;
     
     returnToHallwayButton.hidden = center >= 110;
     returnToBranchHallwayButton.hidden = true;
@@ -280,6 +296,24 @@ function returnToHallway() {
   startAdministratorPatrol();
 
   setMessage("hallwayMessage");
+}
+
+/* ========================================
+    事務室への移動
+======================================== */
+
+function enterStaffEntrance() {
+  if (!inBranchHallway || !timeLimitExceeded || gameFinished) return;
+  stopBranchMoving();
+  inBranchHallway = false;
+  inStaffEntrance = true;
+  staffEntranceFacing = 1;
+  branchHallwayScene.hidden = true;
+  staffEntranceScene.hidden = false;
+  staffEntrancePlayer.style.transform = "scaleX(-1)";
+  updateAreaButtons();
+  setMessage("staffEntranceExitMessage");
+  document.body.classList.add("staff-exit-route");
 }
 
 /* ========================================
