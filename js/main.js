@@ -65,12 +65,16 @@ const englishButton = $("english-button");
 const languageStatus = $("language-status");
 const returnToHallwayButton = $("return-to-hallway-button");
 const staffEntranceScene = $("staff-entrance-scene");
+const staffEntrancePlayer = $("staff-entrance-player");
+let inStaffEntrance = false;
+let staffEntranceFacing = 1;
 const staffOfficeScene = $("staff-office-scene");
 const staffOfficePlayer = $("staff-office-player");
 
 const instrumentStorage = $("instrument-storage");
 
 const enterStaffOfficeButton = $("enter-staff-office");
+const enterStaffEntranceButton = $("enter-staff-entrance");
 const returnToBranchHallwayButton =
   $("return-to-branch-hallway");
 
