@@ -602,3 +602,13 @@ letter-spacing: 3px;
   color: #c8bdb5;
   line-height: 1.7;
 }
+
+/* ver.0.4.0 / 保存済みサバイバル記録 */
+#survival-record-history { width:min(100%,520px); max-height:34vh; overflow-y:auto; margin:12px 0; padding:10px; box-sizing:border-box; color:#ddd5c8; background:rgba(8,11,13,.82); border:1px solid #555b5e; border-left:3px solid #8f302d; }
+#survival-record-history h2 { margin:0 0 8px; color:#b7a58e; font-size:11px; letter-spacing:2px; }
+.survival-record-row { display:grid; grid-template-columns:1fr auto; gap:3px 8px; padding:7px 2px; border-top:1px solid #34393b; font-size:11px; }
+.survival-record-row time { color:#99948c; }
+.survival-record-row strong { color:#e3c47f; }
+.survival-record-row span { grid-column:1/-1; color:#aaa49b; font-size:10px; }
+.survival-record-empty { color:#8f9698; font-size:11px; }
+@media (max-height:600px) { #survival-record-history { max-height:24vh; } }
