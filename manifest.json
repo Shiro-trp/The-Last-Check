@@ -12,6 +12,12 @@
   "theme_color": "#030304",
   "icons": [
     {
+      "src": "assets/Thelastcheck-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
       "src": "assets/Thelastcheck-icon.png",
       "sizes": "any",
       "type": "image/png",
