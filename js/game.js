@@ -35,6 +35,7 @@ function startTimer() {
 
   remainingSeconds = TIME_LIMIT;
   timeLimitExceeded = false;
+  timerElement.classList.remove("time-warning");
   updateTimerDisplay();
 
   timerInterval = setInterval(() => {
