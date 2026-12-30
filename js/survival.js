@@ -39,12 +39,12 @@ const SurvivalProgress = (() => {
     }
     panel.replaceChildren();
     const heading = document.createElement("h2");
-    heading.textContent = state.day >= 7 ? "7日間の活動終了" : state.trust >= 5 ? "GAME OVER" : "DAY " + state.day + " / DAILY REPORT";
+    heading.textContent = state.trust >= 5 ? "GAME OVER" : state.day >= 7 ? "7日間の活動終了" : "DAY " + state.day + " / DAILY REPORT";
     const summary = document.createElement("p");
     summary.textContent = detail + "｜評価 " + grade + "｜信頼度 " + state.trust + " / 5";
     const record = document.createElement("p");
     record.textContent = "記録：" + state.grades.join(" / ") +
-      (state.day >= 7 ? "｜合計 " + total + "点｜最終評価 " + finalGrade(total) : "");
+      (state.day >= 7 && state.trust < 5 ? "｜合計 " + total + "点｜最終評価 " + finalGrade(total) : "");
     const next = document.createElement("button");
     next.type = "button";
     next.textContent = state.finished ? "タイトルへ戻る" : "次の日へ";
