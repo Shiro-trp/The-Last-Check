@@ -414,6 +414,33 @@ if (gameFinished) {
 
 
 /* ========================================
+   新しい日の巡回状態リセット
+======================================== */
+
+function resetAdministratorForNewDay() {
+  // 前日のアニメーションが残っている場合は停止し、二重起動を防ぐ。
+  if (administratorAnimationId !== null) {
+    cancelAnimationFrame(administratorAnimationId);
+    administratorAnimationId = null;
+  }
+
+  administratorLastTime = 0;
+  administratorChasing = false;
+
+  // 固定巡回ルートの初期地点・初期目標へ戻す。
+  administratorX = 420;
+  administratorDirection = -1;
+  administratorFacing = -1;
+  administratorArea = "branch";
+  administratorPatrolIndex = 1;
+
+  administrator.classList.remove("walking");
+  administratorWarning.hidden = true;
+  moveAdministratorTo(administratorArea);
+  updateAdministrator();
+}
+
+/* ========================================
    巡回の開始
 ======================================== */
 
