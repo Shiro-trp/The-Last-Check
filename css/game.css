@@ -1480,3 +1480,129 @@ body.game-started .game > .controls button[hidden] {
     max-height: 38px !important;
   }
 }
+
+
+/* ver.0.4.0 / FINAL MOBILE SCENE + CONTROLS NORMALIZATION
+   画面内オブジェクトの基準寸法(280px)を維持し、
+   外枠分だけviewportを確保。操作列は横並びで復帰。
+*/
+body.game-started .game {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: min(100%, 560px);
+  height: 100dvh;
+  min-height: 0;
+  margin: 0 auto;
+  padding: max(4px, env(safe-area-inset-top)) 8px max(6px, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  gap: 0;
+}
+
+/* シーン内部は元の280px設計。枠・内側余白を加えた外寸は294px */
+body.game-started #game-viewport {
+  flex: 0 0 294px !important;
+  width: 100%;
+  height: 294px !important;
+  min-height: 294px !important;
+  max-height: 294px !important;
+  box-sizing: border-box;
+  padding: 4px;
+  margin: 0 0 5px;
+  overflow: hidden;
+}
+
+/* 教室・廊下・事務室の備品は既存CSSの280px座標系を維持 */
+body.game-started #game-viewport .room,
+body.game-started #game-viewport #hallway-viewport,
+body.game-started #game-viewport #branch-hallway-viewport,
+body.game-started #game-viewport #staff-office-viewport,
+body.game-started #game-viewport #staff-entrance-viewport {
+  width: 100%;
+  height: 280px;
+  min-height: 280px;
+  max-height: 280px;
+  flex: 0 0 280px;
+  box-sizing: border-box;
+}
+
+/* エリア移動・移動・設備操作はそれぞれ横並び */
+body.game-started .game > .area-controls,
+body.game-started .game > .controls,
+body.game-started .game > .equipment-controls {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 40px;
+  height: auto;
+  max-height: none;
+  margin: 0 0 5px;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: visible;
+  position: relative;
+  z-index: 40;
+  visibility: visible;
+  opacity: 1;
+}
+
+body.game-started .game > .area-controls button:not([hidden]),
+body.game-started .game > .controls button:not([hidden]),
+body.game-started .game > .equipment-controls button:not([hidden]) {
+  display: inline-flex !important;
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  min-height: 40px;
+  height: 40px;
+  max-height: 40px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  visibility: visible;
+  opacity: 1;
+}
+
+body.game-started .game > .area-controls button[hidden],
+body.game-started .game > .controls button[hidden],
+body.game-started .game > .equipment-controls button[hidden] {
+  display: none !important;
+}
+
+/* 小さな画面ではシーンを縮小せず、操作列だけを少し詰める。
+   必要ならゲーム全体を縦スクロールして操作を隠さない。 */
+@media (max-height: 650px) {
+  body.game-started #message {
+    flex-basis: 42px;
+    height: 42px;
+    min-height: 42px;
+    max-height: 42px;
+    overflow: hidden;
+  }
+  body.game-started .game > .area-controls,
+  body.game-started .game > .controls,
+  body.game-started .game > .equipment-controls {
+    min-height: 34px;
+    gap: 4px;
+    margin-bottom: 3px;
+  }
+  body.game-started .game > .area-controls button:not([hidden]),
+  body.game-started .game > .controls button:not([hidden]),
+  body.game-started .game > .equipment-controls button:not([hidden]) {
+    min-height: 34px;
+    height: 34px;
+    max-height: 34px;
+    padding: 3px 4px;
+    font-size: 12px;
+  }
+}
