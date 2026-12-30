@@ -29,7 +29,7 @@ const TEXT = {
     moveHelp: "◀ ▶：移動",
     inspectHelp: "調べる：設備の不備を確認",
     fixHelp: "不備を直す：見つけた不備を修正",
-    goalHelp: "目標：すべての不備を解消して玄関へ",
+    goalHelp: "目標：必要な作業を完了して玄関へ",
 
     // 活動選択
     begin: "▶ ゲーム開始",
@@ -187,7 +187,7 @@ const TEXT = {
     moveHelp: "◀ ▶: Move",
     inspectHelp: "Inspect: Check equipment for problems",
     fixHelp: "Fix: Repair identified problems",
-    goalHelp: "Goal: Fix all problems and leave the school",
+    goalHelp: "Goal: Complete required tasks and leave the school",
 
     // Activity selection
     begin: "▶ Start Game",
