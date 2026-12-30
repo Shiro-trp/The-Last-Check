@@ -809,8 +809,17 @@
     // PWA: ホーム画面へのインストールとオフライン起動
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js", { scope: "./" })
-          .catch(error => console.error("Service Worker registration failed:", error));
+        navigator.serviceWorker.register("./service-worker.js", {
+          scope: "./",
+          updateViaCache: "none"
+        }).then(registration => {
+          // 起動時に更新を確認し、古いホーム画面アプリが残りにくいようにする。
+          registration.update().catch(error => {
+            console.warn("Service Worker update check failed:", error);
+          });
+        }).catch(error => {
+          console.error("Service Worker registration failed:", error);
+        });
       });
     }
   </script>
