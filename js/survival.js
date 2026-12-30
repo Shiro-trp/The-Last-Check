@@ -97,10 +97,11 @@ const SurvivalProgress = (() => {
     }
     panel.replaceChildren();
     panel.className = "survival-result-overlay";
-
     const english = currentLanguage === "en";
     const isFinal = state.finished && state.day >= 7 && state.trust < 5;
     const isGameOver = state.trust >= 5;
+    panel.className = "survival-result-overlay" + (isFinal ? " survival-final-ending" : isGameOver ? " survival-game-over" : "");
+
     const headingText = isGameOver
       ? (english ? "GAME OVER" : "ゲームオーバー")
       : isFinal
@@ -180,7 +181,7 @@ const SurvivalProgress = (() => {
         state.day++;
         state.dayRecorded = false;
         updateStatus();
-        restartGame();
+        showDayIntro();
       }
     });
     panel.append(next);
@@ -194,6 +195,64 @@ const SurvivalProgress = (() => {
         next.removeAttribute("aria-disabled");
       }
     }, 1450);
+  }
+
+
+  function showDayIntro() {
+    const panel = document.getElementById("survival-result");
+    if (!panel) return;
+    const english = currentLanguage === "en";
+    const dayNames = english
+      ? ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"]
+      : ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"];
+
+    panel.replaceChildren();
+    panel.className = "survival-result-overlay survival-day-intro";
+    panel.setAttribute("aria-label", english ? "New day briefing" : "翌日の開始");
+    panel.append(
+      makeElement("span", "survival-intro-kicker", english ? "A NEW DAY BEGINS" : "NEXT DAY / 新しい一日"),
+      makeElement("h2", "survival-intro-day", (english ? "DAY " : "第") + state.day + (english ? " / 7" : "日目")),
+      makeElement("p", "survival-intro-weekday", dayNames[state.day - 1]),
+      makeElement("p", "survival-intro-message",
+        english ? "A new school day is waiting. Prepare yourself and aim for a safe exit."
+          : "新しい一日が始まる。今日の活動に備えて、無事の完退を目指そう。")
+    );
+
+    const start = makeElement("button", "survival-result-next survival-day-start",
+      english ? "START DAY " + state.day : "第" + state.day + "日目を開始");
+    start.type = "button";
+    start.addEventListener("click", () => {
+      panel.hidden = true;
+      beginSurvivalDay();
+    });
+    panel.append(start);
+    panel.hidden = false;
+  }
+
+  function beginSurvivalDay() {
+    restartGame();
+    room.hidden = false;
+    hallwayScene.hidden = true;
+    branchHallwayScene.hidden = true;
+    staffEntranceScene.hidden = true;
+    staffOfficeScene.hidden = true;
+
+    randomizeIssues();
+    cleanupInstrumentsButton.hidden = true;
+    inspectButton.hidden = false;
+    fixButton.hidden = true;
+    renderRoom();
+    updateAreaButtons();
+
+    timerElement.hidden = false;
+    determineEvents();
+    updateTaskUI();
+    document.body.classList.add("game-started");
+    setMessage("initialMessage");
+    startTimer();
+    applyTeacherTalk();
+
+    if (!todayEvents.teacherTalk) showKeyDutyNotice();
   }
 
   function start() {
