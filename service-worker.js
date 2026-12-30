@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "the-last-check-pwa-v1";
+const CACHE_NAME = "the-last-check-pwa-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -26,6 +26,7 @@ const APP_SHELL = [
   "./js/ui.js",
   "./js/administrator.js",
   "./assets/Thelastcheck-icon.png",
+  "./assets/Thelastcheck-app-icon.svg",
   "./assets/administrator.png",
   "./assets/desk_false.png",
   "./assets/desk_true.png",
