@@ -166,6 +166,8 @@ const SurvivalProgress = (() => {
         ? (english ? "RETURN TO TITLE" : "タイトルへ戻る")
         : (english ? "PROCEED TO NEXT DAY" : "翌日へ進む"));
     next.type = "button";
+    next.disabled = true;
+    next.setAttribute("aria-disabled", "true");
     next.addEventListener("click", () => {
       panel.hidden = true;
       if (state.finished) {
@@ -184,6 +186,14 @@ const SurvivalProgress = (() => {
     panel.append(next);
     panel.hidden = false;
     restartButton.hidden = true;
+
+    // 評価発表の演出が一通り終わってから次の日へ進める。
+    window.setTimeout(() => {
+      if (panel.isConnected && !panel.hidden) {
+        next.disabled = false;
+        next.removeAttribute("aria-disabled");
+      }
+    }, 1450);
   }
 
   function start() {
