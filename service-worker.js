@@ -75,7 +75,7 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  const isAppCode = /\\.(?:html|js|css)$/.test(url.pathname) || request.mode === "navigate";
+  const isAppCode = /\.(?:html|js|css)$/.test(url.pathname) || request.mode === "navigate";
 
   event.respondWith((async () => {
     // HTML・JS・CSSはネットワークを優先し、更新が反映されない問題を防ぐ。
