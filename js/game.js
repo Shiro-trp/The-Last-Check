@@ -98,6 +98,7 @@ function failByTimeout() {
   document.body.classList.add("time-over");
   administratorChasing = true;
   setMessage("timeoutMessage");
+  if (typeof SurvivalProgress !== "undefined") SurvivalProgress.refresh();
   updateAreaButtons();
 }
 function failByAdministrator() {
@@ -134,7 +135,7 @@ function finishGame() {
   const remaining = countAllIssues();
 
   // 鍵当番など、追加の完退条件を満たしていない場合
-  if (!canCompleteExit(true)) {
+  if (normalExit && !canCompleteExit(true)) {
     setMessage("keyDutyIncomplete");
     return;
   }
