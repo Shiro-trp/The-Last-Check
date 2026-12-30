@@ -24,7 +24,8 @@ const scripts = [
   "item.js",
   "game.js",
   "ui.js",
-  "administrator.js"
+  "administrator.js",
+  "survival.js"
 ];
 
 // CSSを読み込む
