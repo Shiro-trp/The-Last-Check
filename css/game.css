@@ -967,10 +967,10 @@
   flex-direction: column;
   justify-content: center;
   align-items: stretch;
-  min-height: 58px;
-  max-height: 88px;
-  margin: 0 0 8px;
-  padding: 7px 11px 8px;
+  min-height: 44px;
+  max-height: 62px;
+  margin: 0 0 6px;
+  padding: 4px 9px 5px;
   overflow: hidden;
   color: #d0cbc1;
   text-align: left;
@@ -1013,9 +1013,9 @@
 
 @media (max-height: 720px) {
   #message {
-    min-height: 51px;
-    max-height: 76px;
-    margin-bottom: 6px;
-    padding: 5px 8px 6px;
+    min-height: 40px;
+    max-height: 54px;
+    margin-bottom: 5px;
+    padding: 3px 7px 4px;
   }
 }
