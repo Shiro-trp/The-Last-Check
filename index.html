@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#8b0000">
+  <meta name="theme-color" content="#030304">
   <meta name="description" content="放課後の学校を探索し、すべての作業を終えて完退を目指す2D探索ゲーム。">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/Thelastcheck-icon.png">
@@ -14,7 +14,7 @@
     margin: 0;
     width: 100%;
     min-height: 100%;
-    background: #8b0000;
+    background: #030304;
   }
 
   #loading-screen {
@@ -29,7 +29,13 @@
     box-sizing: border-box;
     padding: 24px;
 
-    background: #8b0000;
+    background:
+      radial-gradient(
+        ellipse at center,
+        #1c1718 0%,
+        #0b0b0d 58%,
+        #030304 100%
+      );
 
     color: #e8e5df;
     font-family: sans-serif;
