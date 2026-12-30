@@ -151,6 +151,7 @@ function finishGame() {
 ======================================== */
 
 function restartGame() {
+  timeLimitExceeded = false;
   resetMoveInput();
   stopMoving();
   stopHallMoving();
