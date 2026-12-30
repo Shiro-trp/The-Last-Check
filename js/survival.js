@@ -38,21 +38,42 @@ const SurvivalProgress = (() => {
       document.querySelector(".game").appendChild(panel);
     }
     panel.replaceChildren();
+    const english = currentLanguage === "en";
     const heading = document.createElement("h2");
-    heading.textContent = state.trust >= 5 ? "GAME OVER" : state.day >= 7 ? "7日間の活動終了" : "DAY " + state.day + " / DAILY REPORT";
+    heading.textContent = state.trust >= 5
+      ? "GAME OVER"
+      : state.day >= 7
+        ? (english ? "7-DAY RUN COMPLETE" : "7日間の活動終了")
+        : "DAY " + state.day + " / DAILY REPORT";
     const summary = document.createElement("p");
-    summary.textContent = detail + "｜評価 " + grade + "｜信頼度 " + state.trust + " / 5";
+    const englishDetails = {
+      S: "All issues resolved; exited within the time limit.",
+      A: "Exited within the time limit with unresolved issues.",
+      B: "Exited after the time limit.",
+      C: "Caught by the administrator."
+    };
+    summary.textContent = english
+      ? englishDetails[grade] + " | Grade " + grade + " | Trust " + state.trust + " / 5"
+      : detail + "｜評価 " + grade + "｜信頼度 " + state.trust + " / 5";
     const record = document.createElement("p");
-    const weekdays = ["月", "火", "水", "木", "金", "土", "日"];
+    const weekdays = english
+      ? ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+      : ["月", "火", "水", "木", "金", "土", "日"];
     const history = state.grades.map((value, index) =>
-      weekdays[index] + "： " + value
-    ).join("　｜　");
-    record.textContent = "週間記録：" + history +
-      (state.day >= 7 && state.trust < 5 ? "｜合計 " + total + " / 28点｜最終評価 " + finalGrade(total) : "");
+      weekdays[index] + (english ? ": " : "： ") + value
+    ).join(english ? " | " : "　｜　");
+    record.textContent = (english ? "WEEKLY RECORD: " : "週間記録：") + history +
+      (state.day >= 7 && state.trust < 5
+        ? (english
+          ? " | TOTAL " + total + " / 28 | FINAL GRADE " + finalGrade(total)
+          : "｜合計 " + total + " / 28点｜最終評価 " + finalGrade(total))
+        : "");
 
     const next = document.createElement("button");
     next.type = "button";
-    next.textContent = state.finished ? "タイトルへ戻る" : "次の日へ";
+    next.textContent = state.finished
+      ? (currentLanguage === "en" ? "RETURN TO TITLE" : "タイトルへ戻る")
+      : (currentLanguage === "en" ? "NEXT DAY" : "次の日へ");
     next.addEventListener("click", () => {
       panel.hidden = true;
       if (state.finished) {
@@ -88,8 +109,11 @@ const SurvivalProgress = (() => {
       const game = document.querySelector(".game");
       if (game) game.prepend(status);
     }
-    const weekdays = ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"];
-    status.textContent = "DAY " + state.day + " / 7　" + weekdays[state.day - 1] + "　｜　TRUST " + state.trust + " / 5";
+    const weekdays = currentLanguage === "en"
+      ? ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"]
+      : ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"];
+    status.textContent = "DAY " + state.day + " / 7　" + weekdays[state.day - 1] +
+      (currentLanguage === "en" ? "　|　TRUST " : "　｜　信頼度 ") + state.trust + " / 5";
   }
 
   function start() {
