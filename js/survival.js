@@ -108,12 +108,11 @@ const SurvivalProgress = (() => {
       makeElement("strong", "survival-day-number", String(state.day)),
       makeElement("span", "survival-day-total", english ? "/ 7" : "日目 / 全7日間")
     );
+    const alertText = typeof timeLimitExceeded !== "undefined" && timeLimitExceeded
+      ? (english ? " / ALERT 4" : " / 警戒4") : "";
     const trust = makeElement("div", "survival-trust",
-      (english ? "TRUST " : "信頼度 ") + state.trust + " / 5");
+      (english ? "TRUST " : "信頼度 ") + state.trust + " / 5" + alertText);
     top.append(day, trust);
-    if (typeof timeLimitExceeded !== "undefined" && timeLimitExceeded) {
-      top.append(makeElement("strong", "survival-alert-level", english ? "ALERT LEVEL 4" : "警戒レベル 4"));
-    }
 
     const track = makeElement("div", "survival-week-track");
     track.setAttribute("aria-label", english ? "Seven-day grade record" : "7日間の完退評価");
