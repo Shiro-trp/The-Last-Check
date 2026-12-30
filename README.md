@@ -1,6 +1,6 @@
 # 音楽室からの完退 The Last Check
 
-### Version: 0.3.0 (Prototype)
+### Version: 0.4.0 (Development)
 
 ## 日本語 / English
 
@@ -42,17 +42,41 @@
 
 イベントによって通常の点検作業以外のタスクが発生することもあります。タスクパネルを確認し、必要な作業をすべて完了させましょう。
 
-### クリア条件
+### 7日間サバイバル
 
-1. 校内のすべての不備を修正する。
-2. 5分以内に玄関へ到達する。
+- 月曜日から日曜日まで、7日間の活動を行います。
+- 毎日、合奏・パート練習・個人練習から活動を選択します。
+- 1日の制限時間は5分です。時間切れ後も行動を続け、完退を目指せます。
+- その日の結果はS・A・B・Cで評価され、信頼度に反映されます。
+- 信頼度は1〜5の5段階で、初期値は3です。5になるとゲームオーバーです。
+- 7日間を完走すると、各日の評価を合計した最終評価が表示されます。
+
+### 日次評価
+
+- S：不備を残さず、制限時間内に完退
+- A：不備を残しているが、制限時間内に完退
+- B：制限時間を超過した後に完退
+- C：管理員さんに捕まる
+
+### 最終評価
+
+| 合計点 | 評価 |
+|---:|:---|
+| 28点 | S |
+| 26〜27点 | A+ |
+| 23〜25点 | A |
+| 21〜22点 | A- |
+| 18〜20点 | B+ |
+| 14〜17点 | B |
+| 11〜13点 | B- |
+| 7〜10点 | C |
 
 ### ゲームオーバー条件
 
-- 制限時間の5分を超過する。
-- 管理員さんに捕まる。
+- 管理員さんに捕まった際、信頼度が5に到達する。
+- 日次結果によって信頼度が5に到達する。
 
-ゲームオーバーになった場合は、「もう一度プレイ」を選択して再挑戦してください。
+時間切れだけではゲームオーバーになりません。制限時間終了後も完退を目指せます。
 
 ### 言語設定
 
@@ -96,17 +120,41 @@ The main events include:
 
 Some events introduce additional tasks beyond the regular facility inspections. Check the task panel and make sure all required tasks are completed.
 
-### Clear Conditions
+### 7-Day Survival Mode
 
-1. Fix all problems throughout the school.
-2. Reach the entrance within 5 minutes.
+- Play from Monday through Sunday for seven days.
+- Choose Ensemble, Section Practice, or Individual Practice each day.
+- Each day has a five-minute time limit. You can keep playing after time expires and still try to leave school.
+- Each day receives a grade from S to C, which affects the trust level.
+- Trust ranges from 1 to 5 and starts at 3. Reaching level 5 causes a game over.
+- Completing all seven days displays a final grade based on the total daily score.
+
+### Daily Grades
+
+- S: Leave within the time limit without any remaining issues.
+- A: Leave within the time limit with remaining issues.
+- B: Leave after the time limit.
+- C: Get caught by the administrator.
+
+### Final Grade
+
+| Total Score | Grade |
+|---:|:---|
+| 28 | S |
+| 26–27 | A+ |
+| 23–25 | A |
+| 21–22 | A- |
+| 18–20 | B+ |
+| 14–17 | B |
+| 11–13 | B- |
+| 7–10 | C |
 
 ### Game Over Conditions
 
-- The 5-minute time limit expires.
-- You are caught by the school administrator.
+- Being caught by the administrator causes the trust level to reach 5.
+- A daily result raises the trust level to 5.
 
-If the game ends in failure, select "Play Again" to try once more.
+The time limit expiring does not immediately end the game. You can continue trying to leave school.
 
 ### Language Settings
 
@@ -215,8 +263,6 @@ Implemented Features
 
 ### 開発状況 | Development Status
 
-本作は現在、試作版 ver.0.3.0 の段階です。
-今後のアップデートで機能や演出を追加していく予定です。
+本作は ver.0.4.0 の開発中です。7日間サバイバルの通しテストと不具合修正を進めています。
 
-The game is currently in prototype version 0.3.0
-More features and visual improvements may be added in future updates.
+The game is currently in development for ver.0.4.0. Full seven-day testing and bug fixes are in progress.
