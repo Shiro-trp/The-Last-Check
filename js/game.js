@@ -99,6 +99,7 @@ function failByAdministrator() {
   if (gameFinished) return;
 
   gameFinished = true;
+  SurvivalProgress.record("C", "管理員さんに発見された");
 
   stopMoving();
   stopHallMoving();
@@ -142,6 +143,7 @@ function finishGame() {
 
   // 完退成功
   gameFinished = true;
+  SurvivalProgress.record(timeLimitExceeded ? "B" : "S", "職員玄関から完退");
 
   stopMoving();
   stopHallMoving();
