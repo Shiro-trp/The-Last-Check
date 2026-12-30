@@ -557,3 +557,14 @@
   letter-spacing: 1px;
   text-align: center;
 }
+
+#survival-result .survival-final-grade {
+  margin: 8px 0 2px;
+  color: #d9b46e;
+  font-size: clamp(42px, 12vw, 64px);
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1.1;
+  text-shadow: 0 0 18px rgba(155, 41, 41, 0.45);
+}
+#survival-result p { overflow-wrap: anywhere; }
