@@ -232,7 +232,7 @@ function restartGame() {
   inStaffOffice = false;
 
   // 懐中電灯を再配布
-  addItem("flashlight", "flashlightName", "🔦");
+  addItem("flashlight", "flashlightName");
 
   // タスクパネルを初期状態に戻す
   document.getElementById("task-list").hidden = true;
