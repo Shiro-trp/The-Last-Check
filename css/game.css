@@ -647,3 +647,51 @@
   .survival-cell-grade { font-size:12px; }
   .survival-result-history { gap:3px; }
 }
+
+
+/* 日次評価発表：タイトル → 評価 → 記録 → 次の日の順に登場 */
+#survival-result.survival-result-overlay {
+  animation: survival-backdrop-in .45s ease both;
+}
+#survival-result .survival-result-header {
+  animation: survival-rise .42s ease both;
+}
+#survival-result .survival-grade-reveal {
+  animation-delay: .38s;
+}
+#survival-result .survival-result-detail {
+  animation: survival-rise .4s ease .78s both;
+}
+#survival-result .survival-result-explanation {
+  animation: survival-rise .4s ease .9s both;
+}
+#survival-result .survival-history-title {
+  animation: survival-rise .4s ease 1s both;
+}
+#survival-result .survival-result-history {
+  animation: survival-rise .45s ease 1.08s both;
+}
+#survival-result .survival-final-summary {
+  animation-delay: 1.15s;
+}
+#survival-result .survival-result-next {
+  animation-delay: 1.28s;
+  transition: opacity .2s ease, filter .2s ease, transform .2s ease;
+}
+#survival-result .survival-result-next:disabled {
+  cursor: wait;
+  opacity: .38;
+  filter: grayscale(.7);
+  transform: translateY(3px);
+}
+@keyframes survival-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #survival-result.survival-result-overlay { animation: none !important; }
+  #survival-result .survival-result-detail,
+  #survival-result .survival-result-explanation,
+  #survival-result .survival-history-title,
+  #survival-result .survival-result-history { animation: none !important; }
+}
