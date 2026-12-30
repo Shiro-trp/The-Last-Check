@@ -540,3 +540,20 @@
   border-radius: 3px;
   font-weight: 800;
 }
+
+/* ver.0.4.0 / 7日間サバイバル状況表示 */
+#survival-status {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 10px;
+  color: #d8c9b8;
+  background: linear-gradient(90deg, #160e0e, #292020 55%, #160e0e);
+  border-top: 1px solid #71302d;
+  border-bottom: 1px solid #71302d;
+  font-size: clamp(11px, 2.8vw, 14px);
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-align: center;
+}
