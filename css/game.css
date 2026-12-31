@@ -1884,3 +1884,16 @@ body.game-started #message {
   padding: 7px 10px !important;
   line-height: 1.45 !important;
 }
+
+/* 非表示ボタンしかない操作列は行ごと隠し、操作ボタンを上へ詰める */
+body.game-started .game-controls-dock > .area-controls:not(:has(button:not([hidden]))),
+body.game-started .game-controls-dock > .controls:not(:has(button:not([hidden]))),
+body.game-started .game-controls-dock > .equipment-controls:not(:has(button:not([hidden]))) {
+  display: none !important;
+  flex: 0 0 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
