@@ -1845,3 +1845,81 @@ body.game-started .game-controls-dock button[hidden] { display: none !important;
     height: 32px !important; min-height: 32px !important; max-height: 32px !important; font-size: 11px !important;
   }
 }
+
+/* ========================================
+   ver.0.4.0 / MOBILE GAME VIEWPORT BALANCE
+   画面中央の空白を減らし、シーンを縦に広く使う。
+======================================== */
+@media screen and (min-height: 701px) {
+  body.game-started .game {
+    overflow: hidden !important;
+    padding-bottom: 0 !important;
+  }
+  body.game-started #game-viewport {
+    flex: 0 0 390px !important;
+    height: 390px !important;
+    min-height: 390px !important;
+    max-height: 390px !important;
+  }
+  body.game-started #game-viewport > .room,
+  body.game-started #game-viewport > #hallway-scene,
+  body.game-started #game-viewport > #branch-hallway-scene,
+  body.game-started #game-viewport > #staff-entrance-scene,
+  body.game-started #game-viewport > #staff-office-scene {
+    flex-basis: 376px !important;
+    height: 376px !important;
+    min-height: 376px !important;
+    max-height: 376px !important;
+  }
+  body.game-started #game-viewport .room,
+  body.game-started #game-viewport #hallway-viewport,
+  body.game-started #game-viewport #branch-hallway-viewport,
+  body.game-started #game-viewport #staff-office-viewport,
+  body.game-started #game-viewport #staff-entrance-viewport {
+    height: 376px !important;
+    min-height: 376px !important;
+    max-height: 376px !important;
+    flex-basis: 376px !important;
+  }
+}
+
+@media screen and (max-height: 700px) {
+  body.game-started .game {
+    overflow-y: auto !important;
+    padding-bottom: 0 !important;
+  }
+  body.game-started #game-viewport {
+    flex-basis: 320px !important;
+    height: 320px !important;
+    min-height: 320px !important;
+    max-height: 320px !important;
+  }
+  body.game-started #game-viewport > .room,
+  body.game-started #game-viewport > #hallway-scene,
+  body.game-started #game-viewport > #branch-hallway-scene,
+  body.game-started #game-viewport > #staff-entrance-scene,
+  body.game-started #game-viewport > #staff-office-scene,
+  body.game-started #game-viewport .room,
+  body.game-started #game-viewport #hallway-viewport,
+  body.game-started #game-viewport #branch-hallway-viewport,
+  body.game-started #game-viewport #staff-office-viewport,
+  body.game-started #game-viewport #staff-entrance-viewport {
+    height: 306px !important;
+    min-height: 306px !important;
+    max-height: 306px !important;
+    flex-basis: 306px !important;
+  }
+}
+
+/* 上部情報を詰めすぎず、読みやすい行間を維持 */
+body.game-started #survival-status {
+  margin: 0 0 6px !important;
+}
+body.game-started #timer {
+  margin: 0 0 6px !important;
+}
+body.game-started #message {
+  margin: 0 0 7px !important;
+  padding: 7px 10px !important;
+  line-height: 1.45 !important;
+}
