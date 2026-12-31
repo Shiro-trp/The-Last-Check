@@ -1768,11 +1768,11 @@ body.game-started .game > .equipment-controls button[hidden] {
 }
 
 
-/* ver.0.4.0: 操作パネルを画面下端に固定・空行を自動除去 */
+/* ver.0.4.0: 操作パネルを必要な高さだけで表示 */
 body.game-started .game {
   overflow-x: hidden !important;
   overflow-y: auto !important;
-  padding-bottom: calc(112px + env(safe-area-inset-bottom)) !important;
+  padding-bottom: calc(94px + env(safe-area-inset-bottom)) !important;
 }
 body.game-started .game-controls-dock {
   position: fixed !important;
@@ -1780,28 +1780,25 @@ body.game-started .game-controls-dock {
   bottom: 0 !important;
   transform: translateX(-50%) !important;
   z-index: 20000 !important;
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  grid-auto-rows: 38px !important;
-  gap: 5px 6px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 4px !important;
   width: min(92vw, 500px) !important;
   max-width: 500px !important;
   margin: 0 !important;
-  padding: 6px 8px calc(8px + env(safe-area-inset-bottom)) !important;
+  padding: 5px 7px calc(6px + env(safe-area-inset-bottom)) !important;
   background: linear-gradient(180deg, rgba(13,17,20,.97), #080b0e 30%) !important;
   border: 1px solid #55413c !important;
   border-bottom: 0 !important;
   box-shadow: 0 -6px 18px rgba(0,0,0,.62) !important;
   box-sizing: border-box !important;
 }
-/* ラッパーをレイアウトから外すことで、非表示行の高さを発生させない */
 body.game-started .game-controls-dock > .area-controls {
   display: grid !important;
-  grid-column: 1 / -1 !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  grid-auto-rows: 38px !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  grid-auto-rows: 36px !important;
   gap: 0 !important;
-  min-width: 0 !important;
   width: 100% !important;
   height: auto !important;
   min-height: 0 !important;
@@ -1809,18 +1806,37 @@ body.game-started .game-controls-dock > .area-controls {
   margin: 0 !important;
   padding: 0 !important;
 }
-body.game-started .game-controls-dock > .controls,
+body.game-started .game-controls-dock > .controls {
+  display: flex !important;
+  flex: 0 0 36px !important;
+  gap: 6px !important;
+  width: 100% !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
 body.game-started .game-controls-dock > .equipment-controls {
-  display: contents !important;
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  grid-auto-rows: 36px !important;
+  gap: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 body.game-started .game-controls-dock button:not([hidden]) {
   display: inline-flex !important;
-  grid-column: auto !important;
+  flex: 1 1 0 !important;
   min-width: 0 !important;
   width: 100% !important;
-  height: 38px !important;
-  min-height: 38px !important;
-  max-height: 38px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
   align-items: center !important;
   justify-content: center !important;
   margin: 0 !important;
@@ -1831,23 +1847,30 @@ body.game-started .game-controls-dock button:not([hidden]) {
   visibility: visible !important;
   opacity: 1 !important;
 }
-body.game-started .game-controls-dock > .area-controls button:not([hidden]),
-body.game-started .game-controls-dock #inspect-button,
-body.game-started .game-controls-dock #fix-button,
-body.game-started .game-controls-dock #return-key-button,
-body.game-started .game-controls-dock #cleanup-instruments-button,
-body.game-started .game-controls-dock #restore-music-room-button {
-  grid-column: 1 / -1 !important;
+body.game-started .game-controls-dock > .controls button:not([hidden]) {
+  flex: 1 1 0 !important;
 }
 body.game-started .game-controls-dock button[hidden] {
   display: none !important;
 }
 @media (max-height: 600px) {
-  body.game-started .game { padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important; }
+  body.game-started .game { padding-bottom: calc(82px + env(safe-area-inset-bottom)) !important; }
   body.game-started .game-controls-dock {
-    grid-auto-rows: 32px !important;
-    gap: 3px 5px !important;
+    gap: 3px !important;
     padding: 4px 6px calc(5px + env(safe-area-inset-bottom)) !important;
+  }
+  body.game-started .game-controls-dock > .area-controls,
+  body.game-started .game-controls-dock > .controls,
+  body.game-started .game-controls-dock > .equipment-controls {
+    grid-auto-rows: 32px !important;
+    flex-basis: 32px !important;
+    height: auto !important;
+    min-height: 32px !important;
+    max-height: none !important;
+  }
+  body.game-started .game-controls-dock > .controls {
+    height: 32px !important;
+    max-height: 32px !important;
   }
   body.game-started .game-controls-dock button:not([hidden]) {
     height: 32px !important;
@@ -1856,7 +1879,6 @@ body.game-started .game-controls-dock button[hidden] {
     font-size: 11px !important;
   }
 }
-
 /* ========================================
    ver.0.4.0 / MOBILE GAME VIEWPORT BALANCE
    元のシーン座標系を維持し、ゲーム画面の縦伸びを防ぐ。
