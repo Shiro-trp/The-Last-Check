@@ -1795,7 +1795,20 @@ body.game-started .game-controls-dock {
   box-sizing: border-box !important;
 }
 /* ラッパーをレイアウトから外すことで、非表示行の高さを発生させない */
-body.game-started .game-controls-dock > .area-controls,
+body.game-started .game-controls-dock > .area-controls {
+  display: grid !important;
+  grid-column: 1 / -1 !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-auto-rows: 38px !important;
+  gap: 0 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
 body.game-started .game-controls-dock > .controls,
 body.game-started .game-controls-dock > .equipment-controls {
   display: contents !important;
@@ -1820,7 +1833,10 @@ body.game-started .game-controls-dock button:not([hidden]) {
 }
 body.game-started .game-controls-dock > .area-controls button:not([hidden]),
 body.game-started .game-controls-dock #inspect-button,
-body.game-started .game-controls-dock #fix-button {
+body.game-started .game-controls-dock #fix-button,
+body.game-started .game-controls-dock #return-key-button,
+body.game-started .game-controls-dock #cleanup-instruments-button,
+body.game-started .game-controls-dock #restore-music-room-button {
   grid-column: 1 / -1 !important;
 }
 body.game-started .game-controls-dock button[hidden] {
@@ -1881,7 +1897,6 @@ body.game-started #message {
 }
 
 /* 非表示ボタンしかない操作列は行ごと隠し、操作ボタンを上へ詰める */
-body.game-started .game-controls-dock > .area-controls:not(:has(button:not([hidden]))),
 body.game-started .game-controls-dock > .controls:not(:has(button:not([hidden]))),
 body.game-started .game-controls-dock > .equipment-controls:not(:has(button:not([hidden]))) {
   display: none !important;
