@@ -1768,11 +1768,11 @@ body.game-started .game > .equipment-controls button[hidden] {
 }
 
 
-/* ver.0.4.0: 操作パネルを画面下端に固定 */
+/* ver.0.4.0: 操作パネルを画面下端に固定・空行を自動除去 */
 body.game-started .game {
   overflow-x: hidden !important;
   overflow-y: auto !important;
-  padding-bottom: calc(142px + env(safe-area-inset-bottom)) !important;
+  padding-bottom: calc(112px + env(safe-area-inset-bottom)) !important;
 }
 body.game-started .game-controls-dock {
   position: fixed !important;
@@ -1780,9 +1780,10 @@ body.game-started .game-controls-dock {
   bottom: 0 !important;
   transform: translateX(-50%) !important;
   z-index: 20000 !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 4px !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-auto-rows: 38px !important;
+  gap: 5px 6px !important;
   width: min(92vw, 500px) !important;
   max-width: 500px !important;
   margin: 0 !important;
@@ -1793,30 +1794,17 @@ body.game-started .game-controls-dock {
   box-shadow: 0 -6px 18px rgba(0,0,0,.62) !important;
   box-sizing: border-box !important;
 }
+/* ラッパーをレイアウトから外すことで、非表示行の高さを発生させない */
 body.game-started .game-controls-dock > .area-controls,
 body.game-started .game-controls-dock > .controls,
 body.game-started .game-controls-dock > .equipment-controls {
-  display: flex !important;
-  flex: 0 0 38px !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  align-items: stretch !important;
-  gap: 6px !important;
-  width: 100% !important;
-  height: 38px !important;
-  min-height: 38px !important;
-  max-height: 38px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: visible !important;
+  display: contents !important;
 }
-body.game-started .game-controls-dock > .area-controls button:not([hidden]),
-body.game-started .game-controls-dock > .controls button:not([hidden]),
-body.game-started .game-controls-dock > .equipment-controls button:not([hidden]) {
+body.game-started .game-controls-dock button:not([hidden]) {
   display: inline-flex !important;
-  flex: 1 1 0 !important;
+  grid-column: auto !important;
   min-width: 0 !important;
-  width: auto !important;
+  width: 100% !important;
   height: 38px !important;
   min-height: 38px !important;
   max-height: 38px !important;
@@ -1830,19 +1818,26 @@ body.game-started .game-controls-dock > .equipment-controls button:not([hidden])
   visibility: visible !important;
   opacity: 1 !important;
 }
-body.game-started .game-controls-dock button[hidden] { display: none !important; }
+body.game-started .game-controls-dock > .area-controls button:not([hidden]),
+body.game-started .game-controls-dock #inspect-button,
+body.game-started .game-controls-dock #fix-button {
+  grid-column: 1 / -1 !important;
+}
+body.game-started .game-controls-dock button[hidden] {
+  display: none !important;
+}
 @media (max-height: 600px) {
-  body.game-started .game { padding-bottom: calc(118px + env(safe-area-inset-bottom)) !important; }
-  body.game-started .game-controls-dock { gap: 3px !important; padding: 4px 6px calc(5px + env(safe-area-inset-bottom)) !important; }
-  body.game-started .game-controls-dock > .area-controls,
-  body.game-started .game-controls-dock > .controls,
-  body.game-started .game-controls-dock > .equipment-controls {
-    flex-basis: 32px !important; height: 32px !important; min-height: 32px !important; max-height: 32px !important;
+  body.game-started .game { padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important; }
+  body.game-started .game-controls-dock {
+    grid-auto-rows: 32px !important;
+    gap: 3px 5px !important;
+    padding: 4px 6px calc(5px + env(safe-area-inset-bottom)) !important;
   }
-  body.game-started .game-controls-dock > .area-controls button:not([hidden]),
-  body.game-started .game-controls-dock > .controls button:not([hidden]),
-  body.game-started .game-controls-dock > .equipment-controls button:not([hidden]) {
-    height: 32px !important; min-height: 32px !important; max-height: 32px !important; font-size: 11px !important;
+  body.game-started .game-controls-dock button:not([hidden]) {
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    font-size: 11px !important;
   }
 }
 
