@@ -7,6 +7,7 @@ const floors = read("js/floors.js");
 const language = read("js/language.js");
 const index = read("js/index.js");
 const worker = read("service-worker.js");
+const eventStyles = read("css/events.css");
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 const duplicates = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
@@ -23,19 +24,22 @@ const requiredKeys = [
 ];
 
 const missingIds = requiredIds.filter(id => !ids.includes(id));
-const missingJa = requiredKeys.filter(key => !language.includes(key + ":"));
+const missingJa = requiredKeys.filter(key => !language.slice(language.indexOf("ja: {"), language.indexOf("\\n  },\\n\\n  en:")).includes(key + ":"));
+const missingEn = requiredKeys.filter(key => !language.slice(language.indexOf("en: {")).includes(key + ":"));
 const missingFeatures = [
   ["11 classroom records", /1, 2, 3, 4, 5, 6, 7, 8/.test(main) && /secondGradeClassroom/.test(main)],
   ["floor script loaded", index.includes('"floors.js"')],
   ["all three floor layouts", /1:\s*\{/.test(floors) && /2:\s*\{/.test(floors) && /3:\s*\{/.test(floors)],
   ["third-floor application event", floors.includes("thirdFloorApplicationTitle")],
   ["school completion event", main.includes("schoolCompletionTitle")],
+  ["both event overlays styled", eventStyles.includes("#third-floor-application-overlay.show") && eventStyles.includes("#school-completion-overlay.show")],
+  ["floor-to-room mapping", floors.includes("FLOOR_ROOM_INDEXES[currentFloor][localIndex]")],
   ["PWA cache v46", worker.includes("the-last-check-pwa-v46")],
   ["new floor script cached", worker.includes('"./js/floors.js"')]
 ].filter(([, ok]) => !ok).map(([name]) => name);
 
-if (duplicates.length || missingIds.length || missingJa.length || missingFeatures.length) {
-  console.error(JSON.stringify({ duplicates, missingIds, missingJa, missingFeatures }, null, 2));
+if (duplicates.length || missingIds.length || missingJa.length || missingEn.length || missingFeatures.length) {
+  console.error(JSON.stringify({ duplicates, missingIds, missingJa, missingEn, missingFeatures }, null, 2));
   process.exit(1);
 }
 
