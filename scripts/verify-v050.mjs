@@ -8,7 +8,7 @@ const language = read("js/language.js");
 const index = read("js/index.js");
 const worker = read("service-worker.js");
 
-const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]);
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 const duplicates = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
 const requiredIds = [
   "floor-indicator", "floor-doors", "floor-landmarks",
