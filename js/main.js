@@ -128,6 +128,8 @@ const FLOOR_ROOM_INDEXES = {
   3: [8, 9, 10]
 };
 let currentFloor = 1;
+let schoolCompletionEventShown = false;
+let thirdFloorApplicationShown = false;
 let hallDoorPositions = [250, 600, 950];
 const hallPlayerLeftOffset = 30;
 const speed = 180;
