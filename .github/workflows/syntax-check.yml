@@ -22,3 +22,5 @@ jobs:
           done
       - name: Verify v0.5.0 integration
         run: node scripts/verify-v050.mjs
+      - name: Test floor navigation behavior
+        run: node scripts/test-floors.mjs
