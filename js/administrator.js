@@ -117,7 +117,7 @@ function isPlayerInAdministratorArea() {
     return inBranchHallway;
   }
 
-  return inHallway;
+  return inHallway && currentFloor === 1;
 }
 
 // 現在いる廊下に応じてプレイヤーの位置を取得
