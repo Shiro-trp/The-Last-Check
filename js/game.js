@@ -215,6 +215,8 @@ function restartGame() {
   enterHallwayButton.hidden = true;
   enterClassroomButton.hidden = true;
   enterBranchHallwayButton.hidden = true;
+  staircase1Button.hidden = true;
+  staircase2Button.hidden = true;
   enterStaffOfficeButton.hidden = true;
   exitSchoolButton.hidden = true;
   returnToHallwayButton.hidden = true;
