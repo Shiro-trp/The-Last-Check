@@ -48,6 +48,8 @@ const context = {
   selectedEquipment: { id: "old" },
   fixButton: elements.get("fix-button"),
   inspectButton: elements.get("inspect-button"),
+  enterBranchHallwayButton: elements.get("enter-branch-hallway"),
+  exitSchoolButton: elements.get("exit-school-button"),
   room: elements.get("room"),
   hallwayScene: elements.get("hallway-scene"),
   branchHallwayScene: elements.get("branch-hallway-scene"),
