@@ -1,6 +1,6 @@
 # 音楽室からの完退 The Last Check
 
-### Version: 0.5.0 (Development)
+### Version: 0.5.1 (Development)
 
 - Adds second- and third-floor classrooms with staircase navigation.
 - Adds the third-floor access application and all-school inspection completion events.
@@ -18,7 +18,7 @@
 
 『音楽室からの完退』は、放課後の学校を舞台にした、探索とシミュレーションの要素を組み合わせたゲームです。
 
-プレイヤーは部活動終了後の音楽室から活動を開始します。活動内容を選択し、設備の点検や片付けなど、完退に必要な作業を進めながら校内を探索します。
+プレイヤーは部活動終了後の音楽室から活動を開始します。日ごとの部活動内容は週予定に沿って自動的に決まり、設備の点検や片付けなど、完退に必要な作業を進めながら校内を探索します。
 
 校内では、活動内容や行動、場所などに応じてさまざまなイベントが発生します。また、管理員さん（鬼）が校内を巡回しています。見つかると追いかけられ、捕まるとゲームオーバーになってしまいます。
 
@@ -111,7 +111,7 @@
 
 The Last Check is a game that combines exploration and simulation, set in a school after club activities.
 
-Players begin in the music room after their club activities. They choose an activity and explore the school while completing tasks such as inspecting facilities and putting equipment away.
+Players begin in the music room after their club activities. Daily club activities are determined automatically by the weekly schedule while players explore the school and complete the required tasks.
 
 Various events occur depending on the selected activity, player actions, and location. Meanwhile, a school administrator patrols the premises. If spotted, the administrator will chase the player. Getting caught results in a game over.
 
@@ -299,12 +299,19 @@ Implemented Features
 
 ### 開発状況 | Development Status
 
-本作は ver.0.4.0 の開発中です。7日間サバイバルの通しテストと不具合修正を進めています。
+本作は ver.0.5.1 の開発中です。3階建て校舎の階移動不具合と旧活動選択画面の整理を進めています。
 
-The game is currently in development for ver.0.4.0. Full seven-day testing and bug fixes are in progress.
+The game is currently in development for ver.0.5.1, focusing on floor-transition cleanup and removal of the legacy activity-selection screen.
 
 
 ## ver.0.4.0 survival mode details
 - Trust rank adjusts administrator performance: vision range multipliers are 0.7 / 0.85 / 1.2 / 1.6 for ranks 1–4; movement speed is increased by 1.5× at rank 4.
 - After the five-minute limit, the alert level becomes 4 and the corridor pursuit phase begins. The normal exit is locked; staff-entrance escape is the required route and is graded B.
 - Up to 10 completed survival runs are saved locally in the browser.
+
+
+### ver.0.5.1 — Floor transition and start flow cleanup
+
+- Stair transitions clear stale classroom and administration-building scene state before rendering the destination floor.
+- Removed the legacy per-day activity-selection screen. Daily club activities now follow the automatically generated weekly schedule.
+- Updated the PWA cache version to v47.
