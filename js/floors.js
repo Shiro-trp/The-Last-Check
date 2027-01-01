@@ -129,11 +129,30 @@ function changeFloor(staircase) {
     else currentFloor = 2;
   }
 
+  // 階移動時に直前の教室・管理棟シーンや選択中の設備を残さない。
   stopHallMoving();
+  stopMoving();
+  resetMoveInput();
+  selectedEquipment = null;
+  fixButton.hidden = true;
+  inspectButton.hidden = false;
+  room.hidden = true;
+  hallwayScene.hidden = false;
+  branchHallwayScene.hidden = true;
+  staffEntranceScene.hidden = true;
+  staffOfficeScene.hidden = true;
+  inMusicRoom = false;
+  inBranchHallway = false;
+  inStaffOffice = false;
+  inStaffEntrance = false;
+  inHallway = true;
+
   renderFloorLayout();
   hallPlayerX = staircase === 1 ? 125 : (currentFloor === 3 ? 1235 : 1015);
   hallFacing = 1;
+  hallDirection = 0;
   updateHallPlayer();
+  updateAreaButtons();
   setMessage("floorChanged", { floor: currentFloor });
   if (currentFloor === 3 && !thirdFloorApplicationShown) {
     thirdFloorApplicationShown = true;

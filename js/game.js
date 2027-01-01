@@ -262,11 +262,12 @@ function restartGame() {
   staffOfficeScene.hidden = true;
   result.hidden = true;
 
-  // 活動内容選択画面に戻る
-  titleScreen.style.display = "none";
+  // リセット後はタイトル画面へ戻す。活動内容の選択画面は使用しない。
+  titleScreen.style.display = "flex";
   instructionsScreen.style.display = "none";
+  modeScreen.style.display = "none";
+  scoreAttackScreen.style.display = "none";
   settingsScreen.style.display = "none";
-  activityScreen.style.display = "flex";
 
   // タイマーを非表示にする
   timerElement.hidden = true;

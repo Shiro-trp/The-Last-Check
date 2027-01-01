@@ -4,17 +4,13 @@
     イベント設定
 ======================================== */
 
-// イベントの基本発生確率（従来の値を維持）
+// 週予定に応じたイベントの基本発生確率
 const EVENT_PROBABILITIES = {
   teacherTalk: 0.40,
-  keyDuty: {
-    ensemble: 0.10,
-    section: 0.10,
-    individual: 0.40
-  }
+  keyDuty: 0.20
 };
 
-// 週単位で公開する部活動予定。活動選択（合奏/パート/個人練習）とは別の要素。
+// 週単位で公開する部活動予定。
 const WEEKLY_CLUB_ACTIVITIES = ["ensemble", "chat", "section", "normal"];
 const CLUB_ACTIVITY_MULTIPLIERS = {
   ensemble: { teacherTalk: 2, keyDuty: 0.5 },
@@ -80,18 +76,15 @@ function determineEvents() {
   );
   todayEvents.teacherTalk = Math.random() < teacherTalkProbability;
 
-  // 鍵当番は従来どおり当日のプレイヤー活動を基本確率とし、週予定の倍率を追加する。
-  const baseKeyDutyProbability =
-    EVENT_PROBABILITIES.keyDuty[selectedActivity] ?? EVENT_PROBABILITIES.keyDuty.individual;
+  // 鍵当番は週予定に応じて発生確率を変える。
   const keyDutyProbability = getAdjustedProbability(
-    baseKeyDutyProbability,
+    EVENT_PROBABILITIES.keyDuty,
     multiplier.keyDuty
   );
   todayEvents.keyDuty = Math.random() < keyDutyProbability;
 
-  // 合奏：音楽室の復元が必須
-  todayEvents.musicRoomRestoration =
-    selectedActivity === "ensemble";
+  // 合奏の日は音楽室の復元が必須。
+  todayEvents.musicRoomRestoration = clubActivity === "ensemble";
 
   // 先生の話の時間減少を抽選
   teacherTalkPenalty =

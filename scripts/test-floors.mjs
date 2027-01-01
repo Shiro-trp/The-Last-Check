@@ -20,6 +20,9 @@ for (const id of [
   "staircase-2-button", "administrator", "branch-hallway-door",
   "entrance", "floor-indicator"
 ]) elements.set(id, makeElement());
+for (const id of ["room", "hallway-scene", "branch-hallway-scene", "staff-entrance-scene", "staff-office-scene", "fix-button", "inspect-button"]) {
+  elements.set(id, makeElement());
+}
 
 const events = [];
 const context = {
@@ -34,9 +37,23 @@ const context = {
   hallPlayer: { offsetWidth: 64 },
   hallPlayerX: 0,
   hallFacing: 1,
+  hallDirection: 0,
   gameFinished: false,
   inHallway: true,
   inMusicRoom: false,
+  inBranchHallway: false,
+  inStaffOffice: false,
+  inStaffEntrance: false,
+  selectedEquipment: { id: "old" },
+  fixButton: elements.get("fix-button"),
+  inspectButton: elements.get("inspect-button"),
+  room: elements.get("room"),
+  hallwayScene: elements.get("hallway-scene"),
+  branchHallwayScene: elements.get("branch-hallway-scene"),
+  staffEntranceScene: elements.get("staff-entrance-scene"),
+  staffOfficeScene: elements.get("staff-office-scene"),
+  stopMoving() {},
+  resetMoveInput() {},
   stopHallMoving() {},
   updateHallPlayer() {},
   updateAreaButtons() {},
@@ -52,7 +69,19 @@ assert.equal(elements.get("floor-doors").children.length, 3);
 assert.equal(elements.get("floor-landmarks").children.length, 3);
 assert.equal(elements.get("floor-indicator").textContent, "1階");
 
+elements.get("room").hidden = false;
+elements.get("branch-hallway-scene").hidden = false;
+context.inMusicRoom = true;
+context.inBranchHallway = true;
+context.selectedEquipment = { id: "stale" };
 context.changeFloor(1);
+assert.equal(elements.get("room").hidden, true);
+assert.equal(elements.get("hallway-scene").hidden, false);
+assert.equal(elements.get("branch-hallway-scene").hidden, true);
+assert.equal(context.inMusicRoom, false);
+assert.equal(context.inBranchHallway, false);
+assert.equal(context.selectedEquipment, null);
+assert.equal(elements.get("fix-button").hidden, true);
 assert.equal(context.currentFloor, 2);
 assert.equal(elements.get("floor-doors").children.length, 5);
 assert.equal(context.findNearbyDoor(), -1);

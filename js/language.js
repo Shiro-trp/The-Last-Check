@@ -31,19 +31,8 @@ const TEXT = {
     fixHelp: "不備を直す：見つけた不備を修正",
     goalHelp: "目標：必要な作業を完了して玄関へ",
 
-    // 活動選択
+    // ゲーム開始
     begin: "▶ ゲーム開始",
-    chooseActivity: "▶ 活動内容を選択",
-    activityHeader: "本日の活動内容",
-    activityTitle: "今日の活動",
-    activitySubtitle: "今日の活動内容を選択してください。",
-    ensembleName: "合奏",
-    ensembleDescription: "教室の不備が少ない / 音楽室の復元あり",
-    sectionName: "パート練習",
-    sectionDescription: "教室の不備が多い",
-    individualName: "個人練習",
-    individualDescription: "鍵当番が発生しやすい",
-    confirmActivity: "▶ この活動で開始",
 
     // 設定
     languageLabel: "言語",
@@ -207,20 +196,6 @@ const TEXT = {
     inspectHelp: "Inspect: Check equipment for problems",
     fixHelp: "Fix: Repair identified problems",
     goalHelp: "Goal: Complete required tasks and leave the school",
-
-    // Activity selection
-    begin: "▶ Start Game",
-    chooseActivity: "▶ Choose Activity",
-    activityHeader: "TODAY'S PRACTICE",
-    activityTitle: "Today's Activity",
-    activitySubtitle: "Choose today's activity.",
-    ensembleName: "Ensemble Practice",
-    ensembleDescription: "Fewer classroom problems / Music room restoration required",
-    sectionName: "Section Practice",
-    sectionDescription: "More classroom problems",
-    individualName: "Individual Practice",
-    individualDescription: "Higher chance of key duty",
-    confirmActivity: "▶ Start with This Activity",
 
     // Settings
     languageLabel: "Language",

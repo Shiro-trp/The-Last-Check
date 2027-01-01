@@ -52,7 +52,6 @@ function showTitle() {
   instructionsScreen.style.display = "none";
   modeScreen.style.display = "none";
   scoreAttackScreen.style.display = "none";
-  activityScreen.style.display = "none";
   settingsScreen.style.display = "none";
   timerElement.hidden = true;
   document.body.classList.remove("game-started", "time-over", "staff-exit-route");
@@ -99,37 +98,11 @@ settingsButton.addEventListener("click", () => {
   timerElement.hidden = true;
   if (typeof SurvivalProgress !== "undefined") SurvivalProgress.renderHistory();
 });
-// 作戦説明 → 活動内容選択
+// 作戦説明から直接サバイバルを開始する。
 startButton.addEventListener("click", () => {
-  instructionsScreen.style.display = "none";
-  activityScreen.style.display = "flex";
-
-  timerElement.hidden = true;
-});
-
-// 活動内容の選択
-activityChoiceButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    selectedActivity = button.dataset.activity;
-
-    updateActivitySelection();
-  });
-});
-
-// 選択状態の表示更新
-function updateActivitySelection() {
-  activityChoiceButtons.forEach(button => {
-    button.classList.toggle(
-      "selected",
-      button.dataset.activity === selectedActivity
-    );
-  });
-}
-
-// 活動内容決定 → ゲーム開始
-startGameButton.addEventListener("click", () => {
   if (selectedGameMode !== "survival") return;
-  // 初日は「第1日目」のイントロを表示し、開始ボタン後にタイマーを動かす。
+  instructionsScreen.style.display = "none";
+  timerElement.hidden = true;
   SurvivalProgress.start();
 });
 
