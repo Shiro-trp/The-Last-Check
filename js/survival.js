@@ -316,7 +316,8 @@ const SurvivalProgress = (() => {
   }
 
   function beginSurvivalDay() {
-    restartGame();
+    // 日次初期化ではタイトルへ戻さず、そのままゲーム画面を表示する。
+    restartGame({ returnToTitle: false });
     resetAdministratorForNewDay();
 
     room.hidden = false;

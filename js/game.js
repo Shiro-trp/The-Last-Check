@@ -158,7 +158,7 @@ function finishGame() {
     リスタート
 ======================================== */
 
-function restartGame() {
+function restartGame(options = {}) {
   timeLimitExceeded = false;
   resetMoveInput();
   stopMoving();
@@ -262,8 +262,9 @@ function restartGame() {
   staffOfficeScene.hidden = true;
   result.hidden = true;
 
-  // リセット後はタイトル画面へ戻す。活動内容の選択画面は使用しない。
-  titleScreen.style.display = "flex";
+  // 通常のリスタートはタイトルへ戻す。日次開始時はゲーム画面を維持する。
+  const returnToTitle = options.returnToTitle !== false;
+  titleScreen.style.display = returnToTitle ? "flex" : "none";
   instructionsScreen.style.display = "none";
   modeScreen.style.display = "none";
   scoreAttackScreen.style.display = "none";
@@ -273,7 +274,7 @@ function restartGame() {
   timerElement.hidden = true;
 
   // ゲーム中の表示状態を解除
-  document.body.classList.remove("game-started");
+  if (returnToTitle) document.body.classList.remove("game-started");
 
   updatePlayer();
 }
