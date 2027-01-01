@@ -352,9 +352,13 @@ const SurvivalProgress = (() => {
     renderHistory();
   }
 
+  function getTrustLevel() {
+    return state.trust;
+  }
+
   function getState() {
     return { ...state, grades: [...state.grades], times: [...state.times] };
   }
 
-  return { start, record, refresh, getState, renderHistory };
+  return { start, record, refresh, getState, getTrustLevel, renderHistory };
 })();
