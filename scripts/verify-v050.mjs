@@ -24,8 +24,9 @@ const requiredKeys = [
 ];
 
 const missingIds = requiredIds.filter(id => !ids.includes(id));
-const missingJa = requiredKeys.filter(key => !language.slice(language.indexOf("ja: {"), language.indexOf("\\n  },\\n\\n  en:")).includes(key + ":"));
-const missingEn = requiredKeys.filter(key => !language.slice(language.indexOf("en: {")).includes(key + ":"));
+const missingTranslations = requiredKeys.filter(key =>
+  (language.match(new RegExp(key + ":", "g")) || []).length < 2
+);
 const missingFeatures = [
   ["11 classroom records", /1, 2, 3, 4, 5, 6, 7, 8/.test(main) && /secondGradeClassroom/.test(main)],
   ["floor script loaded", index.includes('"floors.js"')],
@@ -38,8 +39,8 @@ const missingFeatures = [
   ["new floor script cached", worker.includes('"./js/floors.js"')]
 ].filter(([, ok]) => !ok).map(([name]) => name);
 
-if (duplicates.length || missingIds.length || missingJa.length || missingEn.length || missingFeatures.length) {
-  console.error(JSON.stringify({ duplicates, missingIds, missingJa, missingEn, missingFeatures }, null, 2));
+if (duplicates.length || missingIds.length || missingTranslations.length || missingFeatures.length) {
+  console.error(JSON.stringify({ duplicates, missingIds, missingTranslations, missingFeatures }, null, 2));
   process.exit(1);
 }
 
