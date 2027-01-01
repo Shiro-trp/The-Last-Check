@@ -82,8 +82,8 @@
 
 ### ゲームオーバー条件
 
-- 管理員さんに捕まった後、日次評価Cによる信頼度変化で5に到達する。
-- 日次結果によって信頼度が5に到達する。
+- 管理員さんに捕まると、その日の評価はCとなり、その時点でサバイバル挑戦はゲームオーバーになる。
+- 日次結果によって信頼度が5に到達した場合もゲームオーバーになる。
 
 時間切れだけではゲームオーバーになりません。制限時間終了後も完退を目指せます。
 
@@ -165,8 +165,8 @@ Some events introduce additional tasks beyond the regular facility inspections. 
 
 ### Game Over Conditions
 
-- Being caught gives a C grade; the resulting trust change can raise trust to 5.
-- A daily result raises the trust level to 5.
+- Getting caught gives a C grade and immediately ends the current survival run.
+- A daily result that raises the trust level to 5 also causes a game over.
 
 The time limit expiring does not immediately end the game. You can continue trying to leave school.
 
