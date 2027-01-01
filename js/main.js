@@ -51,11 +51,6 @@ const scoreBackButton = $("score-back-button");
 let selectedGameMode = "survival";
 const settingsScreen = $("settings-screen");
 
-const activityScreen = $("activity-screen");
-const startGameButton = $("start-game-button");
-const activityChoiceButtons =
-  document.querySelectorAll(".activity-choice");
-
 const toInstructionsButton = $("to-instructions-button");
 const startButton = $("start-button");
 const settingsButton = $("settings-button");
@@ -157,8 +152,6 @@ const branchPlayerLeftOffset = 30;
 
 const TIME_LIMIT = 5 * 60;
 const timerElement = $("timer");
-
-let selectedActivity = "ensemble";
 
 /* ========================================
     共通処理
