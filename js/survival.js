@@ -287,7 +287,10 @@ const SurvivalProgress = (() => {
     start.type = "button";
     start.addEventListener("click", () => {
       panel.hidden = true;
-      beginSurvivalDay();
+      // 2日目以降は、その日の活動を選んでから開始する。
+      activityScreen.style.display = "flex";
+      timerElement.hidden = true;
+      document.body.classList.remove("game-started");
     });
     panel.append(start);
     panel.hidden = false;
@@ -326,10 +329,13 @@ const SurvivalProgress = (() => {
   }
 
   function start() {
-    if (!state.active) {
-      state.day = 1; state.trust = 3; state.grades = []; state.times = [];
-      state.active = true; state.finished = false; state.gameOver = false; state.dayRecorded = false; state.historySaved = false;
+    if (state.active) {
+      // 2日目以降は活動選択後に同じ開始処理を呼び出す。
+      beginSurvivalDay();
+      return;
     }
+    state.day = 1; state.trust = 3; state.grades = []; state.times = [];
+    state.active = true; state.finished = false; state.gameOver = false; state.dayRecorded = false; state.historySaved = false;
     updateStatus();
     showDayIntro();
   }
