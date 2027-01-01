@@ -18,7 +18,7 @@ function updateAreaButtons() {
   if (inHallway) {
     enterHallwayButton.hidden = true;
 
-    const atMusicRoom = hallPlayerX <= 15;
+    const atMusicRoom = currentFloor === 1 && hallPlayerX <= 15;
     const nearbyDoor = findNearbyDoor();
     const atExit = isAtEntrance();
 
