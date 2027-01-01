@@ -39,4 +39,4 @@ if (duplicates.length || missingIds.length || missingJa.length || missingFeature
   process.exit(1);
 }
 
-console.log("v0.5.0 static integration checks passed.");
+console.log("v0.5.0 static integration checks passed: floors, events, translations, and PWA cache.");
