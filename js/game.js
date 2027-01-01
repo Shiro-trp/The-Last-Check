@@ -105,7 +105,7 @@ function failByAdministrator() {
   if (gameFinished) return;
 
   gameFinished = true;
-  SurvivalProgress.record("C", "管理員さんに発見された");
+  SurvivalProgress.record("C", "管理員さんに発見された", { terminal: true });
 
   stopMoving();
   stopHallMoving();
