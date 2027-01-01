@@ -26,6 +26,7 @@ function applyLanguage() {
   if (typeof SurvivalProgress !== "undefined") SurvivalProgress.renderHistory();
 
   updateAreaButtons();
+  if (typeof renderFloorLayout === "function") renderFloorLayout();
   renderRoom();
 
   setMessage(currentMessageKey, currentMessageValues);

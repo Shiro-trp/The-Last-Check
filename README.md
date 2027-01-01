@@ -1,7 +1,9 @@
 # 音楽室からの完退 The Last Check
 
-### Version: 0.4.0 (Development)
+### Version: 0.5.0 (Development)
 
+- Adds second- and third-floor classrooms with staircase navigation.
+- Adds the third-floor access application and all-school inspection completion events.
 - Seven-day survival mode with daily S/A/B/C evaluation and trust progression.
 - Completed survival runs are stored locally (latest 10 records).
 - Time-limit overrun starts a pursuit phase; escape through the staff entrance receives grade B.
@@ -31,6 +33,7 @@
 - 不備を直す：見つけた不備を修正
 - 廊下へ出る：教室から廊下へ移動
 - 教室に入る：廊下から教室へ入る
+- 階段①・階段②：近くで表示されるボタンから階を移動
 - 玄関から完退する：玄関から学校を出る
 - もう一度プレイ：ゲームを最初からやり直す
 
@@ -41,6 +44,8 @@
 主なイベントは以下のとおりです。
 
 - 合奏イベント：音楽室の復元作業が必要になります。
+- 3階使用申請イベント：初めて3階へ移動したときに申請演出が発生します。
+- 校内点検完了イベント：全フロアの設備不備を解消すると発生します。
 - 先生の話イベント：発生すると制限時間が30〜60秒短縮されます。
 - 鍵当番イベント：音楽室の施錠と職員室への鍵の返却が必要になります。
 
@@ -121,6 +126,7 @@ This game is currently in development as a beta version.
 - Fix: Repair any problems you find
 - Exit to Hallway: Move from the classroom into the hallway
 - Enter Classroom: Enter a classroom from the hallway
+- Staircase 1 / 2: Use the nearby staircase buttons to change floors
 - Leave School: Exit through the entrance
 - Play Again: Restart the game
 
@@ -131,7 +137,9 @@ Various events occur depending on the selected activity, player actions, and loc
 The main events include:
 
 - Ensemble Event: Requires the player to restore the music room.
-- Teacher Talk Event: Reduces the remaining time limit by one minute.
+- Third-Floor Access Event: Plays when the player first reaches the third floor each day.
+- School Inspection Complete Event: Plays after all equipment issues across the three floors have been fixed.
+- Teacher Talk Event: Reduces the remaining time limit by 30–60 seconds.
 - Key Duty Event: Requires the player to lock the music room and return the key to the staff office.
 
 Some events introduce additional tasks beyond the regular facility inspections. Check the task panel and make sure all required tasks are completed.

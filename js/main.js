@@ -110,12 +110,27 @@ const musicRoom = {
   equipment: createEquipment()
 };
 
-const classrooms = [1, 2, 3].map(number => ({
-  nameKey: `classroom${number}`,
-  equipment: createEquipment()
-}));
+const classrooms = [
+  ...[1, 2, 3, 4, 5, 6, 7, 8].map(number => ({
+    nameKey: `classroom${number}`,
+    equipment: createEquipment()
+  })),
+  ...[1, 2, 3].map(number => ({
+    nameKey: `secondGradeClassroom${number}`,
+    equipment: createEquipment()
+  }))
+];
 
-const hallDoorPositions = [250, 600, 950];
+// 階ごとの教室配置。配列の値は classrooms のインデックス。
+const FLOOR_ROOM_INDEXES = {
+  1: [0, 1, 2],
+  2: [3, 4, 5, 6, 7],
+  3: [8, 9, 10]
+};
+let currentFloor = 1;
+let schoolCompletionEventShown = false;
+let thirdFloorApplicationShown = false;
+let hallDoorPositions = [250, 600, 950];
 const hallPlayerLeftOffset = 30;
 const speed = 180;
 
@@ -208,6 +223,17 @@ function updateResult() {
   // 音楽室の設備確認タスク
   if (inMusicRoom && remaining === 0) {
     completeTask("normal", "musicRoomInspection");
+  }
+
+  // 全フロアの不備が解消されたとき、一度だけ完了イベントを表示
+  if (countAllIssues() === 0 && !schoolCompletionEventShown) {
+    schoolCompletionEventShown = true;
+    showEventEffect({
+      id: "school-completion-overlay",
+      titleKey: "schoolCompletionTitle",
+      descriptionKey: "schoolCompletionDescription",
+      duration: 3500
+    });
   }
 
   // タスクパネルを更新

@@ -259,7 +259,7 @@
         ▶ 活動内容を選択
       </button>
 
-      <p class="version">VER.0.3.0 β / GOOD LUCK</p>
+      <p class="version">VER.0.5.0 β / GOOD LUCK</p>
     </div>
   </section>
 
@@ -487,24 +487,16 @@
     <div id="hallway-scene" hidden>
       <div id="hallway-viewport">
         <div id="hallway-world">
+          <div id="floor-indicator" aria-live="polite">1階</div>
 
           <!-- 玄関 -->
           <div class="entrance" id="entrance">
             <span data-i18n="entrance">玄関</span>
           </div>
 
-          <!-- 普通教室 -->
-          <div class="hall-door" style="left:250px">
-            <span data-i18n="classroom1">普通教室1</span>
-          </div>
-
-          <div class="hall-door" style="left:600px">
-            <span data-i18n="classroom2">普通教室2</span>
-          </div>
-
-          <div class="hall-door" style="left:950px">
-            <span data-i18n="classroom3">普通教室3</span>
-          </div>
+          <!-- 階ごとの教室・階段・トイレは floors.js で配置する -->
+          <div id="floor-landmarks"></div>
+          <div id="floor-doors"></div>
 
           <!-- 分岐廊下への入口 -->
           <div
@@ -697,6 +689,9 @@
       >
         教室に入る
       </button>
+
+      <button id="staircase-1-button" hidden data-i18n="staircase1">階段①</button>
+      <button id="staircase-2-button" hidden data-i18n="staircase2">階段②</button>
 
       <button
         id="enter-branch-hallway"

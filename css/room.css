@@ -370,3 +370,55 @@
 #staff-entrance-world::before { content:"STAFF EXIT"; position:absolute; left:50%; top:28px; transform:translateX(-50%); width:116px; height:176px; display:flex; align-items:center; justify-content:center; box-sizing:border-box; color:#d9d0bd; background:linear-gradient(90deg,#24292c,#485054 48%,#202427); border:5px solid #5b5145; border-bottom-width:9px; box-shadow:inset 0 0 0 3px #171a1c,0 4px 8px rgba(0,0,0,.35); font:800 11px Arial,sans-serif; letter-spacing:2px; }
 #staff-entrance-player { position:absolute; left:28px; bottom:0; width:64px; height:64px; z-index:2; }
 #staff-entrance-player img { width:100%; height:100%; object-fit:contain; image-rendering:pixelated; }
+
+
+/* ========================================
+   ver.0.5.0 / 2・3階の廊下表示
+======================================== */
+#floor-indicator {
+  position: absolute;
+  top: 12px;
+  left: 18px;
+  z-index: 5;
+  padding: 5px 12px;
+  color: #f3e8d3;
+  background: rgba(25, 29, 31, .88);
+  border: 1px solid #806b4e;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.floor-stair,
+.floor-toilet {
+  position: absolute;
+  top: 65px;
+  width: 82px;
+  height: 118px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 5px;
+  color: #e9e0d1;
+  background: linear-gradient(180deg, #535b5d, #303638);
+  border: 4px solid #777064;
+  border-bottom-width: 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.floor-toilet {
+  background: linear-gradient(180deg, #d8d3c7, #aaa69b);
+  border-color: #79766d;
+  color: #25292a;
+}
+#floor-doors .hall-door { z-index: 1; }
+#floor-landmarks { position: absolute; inset: 0; pointer-events: none; }
+#floor-doors { position: absolute; inset: 0; pointer-events: none; }
+#floor-doors .hall-door { pointer-events: none; }
+.game .area-controls #staircase-1-button,
+.game .area-controls #staircase-2-button {
+  color: #f1e4c8;
+  border-left: 3px solid #b18c4c;
+}

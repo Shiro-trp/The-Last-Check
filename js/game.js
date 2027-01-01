@@ -181,6 +181,10 @@ function restartGame() {
   inBranchHallway = false;
   inMusicRoom = true;
   currentRoomIndex = 0;
+  currentFloor = 1;
+  schoolCompletionEventShown = false;
+  thirdFloorApplicationShown = false;
+  renderFloorLayout();
 
   // 音楽室のプレイヤー
   playerX = 0;
@@ -211,6 +215,8 @@ function restartGame() {
   enterHallwayButton.hidden = true;
   enterClassroomButton.hidden = true;
   enterBranchHallwayButton.hidden = true;
+  staircase1Button.hidden = true;
+  staircase2Button.hidden = true;
   enterStaffOfficeButton.hidden = true;
   exitSchoolButton.hidden = true;
   returnToHallwayButton.hidden = true;

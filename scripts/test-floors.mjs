@@ -1,0 +1,78 @@
+import fs from "node:fs";
+import vm from "node:vm";
+import assert from "node:assert/strict";
+
+const makeElement = () => ({
+  hidden: false,
+  style: {},
+  dataset: {},
+  children: [],
+  offsetWidth: 64,
+  textContent: "",
+  replaceChildren() { this.children = []; },
+  append(child) { this.children.push(child); },
+  addEventListener(name, handler) { this["on" + name] = handler; }
+});
+
+const elements = new Map();
+for (const id of [
+  "floor-doors", "floor-landmarks", "staircase-1-button",
+  "staircase-2-button", "administrator", "branch-hallway-door",
+  "entrance", "floor-indicator"
+]) elements.set(id, makeElement());
+
+const events = [];
+const context = {
+  $: id => elements.get(id),
+  document: { createElement: () => makeElement() },
+  currentFloor: 1,
+  thirdFloorApplicationShown: false,
+  FLOOR_ROOM_INDEXES: { 1: [0, 1, 2], 2: [3, 4, 5, 6, 7], 3: [8, 9, 10] },
+  classrooms: Array.from({ length: 11 }, (_, i) => ({ nameKey: "room" + i })),
+  hallDoorPositions: [250, 600, 950],
+  hallPlayerLeftOffset: 30,
+  hallPlayer: { offsetWidth: 64 },
+  hallPlayerX: 0,
+  hallFacing: 1,
+  gameFinished: false,
+  inHallway: true,
+  inMusicRoom: false,
+  stopHallMoving() {},
+  updateHallPlayer() {},
+  updateAreaButtons() {},
+  showHallway() {},
+  setMessage() {},
+  t: key => key === "floorLabel" ? "階" : key,
+  showEventEffect: event => events.push(event)
+};
+
+vm.runInNewContext(fs.readFileSync("js/floors.js", "utf8"), context);
+
+assert.equal(elements.get("floor-doors").children.length, 3);
+assert.equal(elements.get("floor-landmarks").children.length, 3);
+assert.equal(elements.get("floor-indicator").textContent, "1階");
+
+context.changeFloor(1);
+assert.equal(context.currentFloor, 2);
+assert.equal(elements.get("floor-doors").children.length, 5);
+assert.equal(context.findNearbyDoor(), -1);
+
+context.hallPlayerX = 340 - 12;
+assert.equal(context.findNearbyDoor(), 3);
+
+context.changeFloor(2);
+assert.equal(context.currentFloor, 3);
+assert.equal(elements.get("floor-doors").children.length, 3);
+assert.equal(elements.get("administrator").hidden, true);
+assert.equal(events.length, 1);
+
+context.hallPlayerX = 350 - 12;
+assert.equal(context.findNearbyDoor(), 8);
+
+context.changeFloor(2);
+assert.equal(context.currentFloor, 2);
+context.changeFloor(2);
+assert.equal(context.currentFloor, 3);
+assert.equal(events.length, 1, "third-floor application event should play only once per day");
+
+console.log("v0.5.0 floor navigation tests passed.");
