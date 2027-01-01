@@ -182,6 +182,8 @@ function restartGame() {
   inMusicRoom = true;
   currentRoomIndex = 0;
   currentFloor = 1;
+  schoolCompletionEventShown = false;
+  thirdFloorApplicationShown = false;
   renderFloorLayout();
 
   // 音楽室のプレイヤー
