@@ -110,12 +110,25 @@ const musicRoom = {
   equipment: createEquipment()
 };
 
-const classrooms = [1, 2, 3].map(number => ({
-  nameKey: `classroom${number}`,
-  equipment: createEquipment()
-}));
+const classrooms = [
+  ...[1, 2, 3, 4, 5, 6, 7, 8].map(number => ({
+    nameKey: `classroom${number}`,
+    equipment: createEquipment()
+  })),
+  ...[1, 2, 3].map(number => ({
+    nameKey: `secondGradeClassroom${number}`,
+    equipment: createEquipment()
+  }))
+];
 
-const hallDoorPositions = [250, 600, 950];
+// 階ごとの教室配置。配列の値は classrooms のインデックス。
+const FLOOR_ROOM_INDEXES = {
+  1: [0, 1, 2],
+  2: [3, 4, 5, 6, 7],
+  3: [8, 9, 10]
+};
+let currentFloor = 1;
+let hallDoorPositions = [250, 600, 950];
 const hallPlayerLeftOffset = 30;
 const speed = 180;
 
