@@ -65,7 +65,7 @@ const administratorEscapeRange = 320;
 /* 信頼ランク別の管理員性能。ランク1が最も穏やか、4が最も厳しい。 */
 function getAdministratorDifficulty() {
   const trust = typeof SurvivalProgress !== "undefined"
-    ? SurvivalProgress.getState().trust
+    ? SurvivalProgress.getTrustLevel()
     : 3;
   const visionMultipliers = [0.7, 0.85, 1.2, 1.6, 1.6];
   const speedMultiplier = trust >= 4 ? 1.5 : 1.0;

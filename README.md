@@ -41,7 +41,7 @@
 主なイベントは以下のとおりです。
 
 - 合奏イベント：音楽室の復元作業が必要になります。
-- 先生の話イベント：発生すると制限時間が1分短縮されます。
+- 先生の話イベント：発生すると制限時間が30〜60秒短縮されます。
 - 鍵当番イベント：音楽室の施錠と職員室への鍵の返却が必要になります。
 
 イベントによって通常の点検作業以外のタスクが発生することもあります。タスクパネルを確認し、必要な作業をすべて完了させましょう。
@@ -50,6 +50,13 @@
 
 - サバイバルモード：月曜日から日曜日までの7日間をプレイします。
 - スコアアタックモード：短時間での完退とタスク達成による高得点を目指すモードです。現在開発中です。
+
+### 週間部活動予定・ランダムイベント
+
+- ゲーム開始時に、合奏・雑談・パート練習・通常活動から7日分の予定がランダムに決まり、一覧で公開されます。
+- 毎日の開始時に、当日の予定に応じて先生の話・鍵当番の発生確率が変化します。
+- 基本確率は従来の設定を維持し、予定ごとの倍率を適用します（合奏：先生の話×2／鍵当番×0.5、雑談：両方×0.5、パート練習：先生の話×1／鍵当番×2、通常活動：両方×1）。
+- その日のプレイヤーが選ぶ合奏・パート練習・個人練習は、従来どおりゲーム内の作業内容や鍵当番の基本確率に影響します。週間予定とは別の仕組みです。
 
 ### 7日間サバイバル
 
@@ -82,8 +89,8 @@
 
 ### ゲームオーバー条件
 
-- 管理員さんに捕まった後、日次評価Cによる信頼度変化で5に到達する。
-- 日次結果によって信頼度が5に到達する。
+- 管理員さんに捕まると、その日の評価はCとなり、その時点でサバイバル挑戦はゲームオーバーになる。
+- 日次結果によって信頼度が5に到達した場合もゲームオーバーになる。
 
 時間切れだけではゲームオーバーになりません。制限時間終了後も完退を目指せます。
 
@@ -134,6 +141,13 @@ Some events introduce additional tasks beyond the regular facility inspections. 
 - Survival Mode: Play across seven days, from Monday through Sunday.
 - Score Attack Mode: Aim for a high score by completing tasks and leaving quickly. This mode is currently in development.
 
+### Weekly Club Schedule and Random Events
+
+- At the start of a run, a seven-day schedule is randomly generated from Ensemble, Free Talk, Section Practice, and Regular Practice, then shown to the player.
+- At the beginning of each day, the scheduled activity modifies the probability of Teacher Talk and Key Duty events.
+- Existing base probabilities are retained and multiplied by the schedule modifier (Ensemble: Teacher Talk ×2 / Key Duty ×0.5; Free Talk: both ×0.5; Section Practice: Teacher Talk ×1 / Key Duty ×2; Regular Practice: both ×1).
+- The player's daily choice of Ensemble, Section Practice, or Individual Practice remains separate and continues to affect gameplay tasks and the base Key Duty probability.
+
 ### 7-Day Survival Mode
 
 - Play from Monday through Sunday for seven days.
@@ -165,8 +179,8 @@ Some events introduce additional tasks beyond the regular facility inspections. 
 
 ### Game Over Conditions
 
-- Being caught gives a C grade; the resulting trust change can raise trust to 5.
-- A daily result raises the trust level to 5.
+- Getting caught gives a C grade and immediately ends the current survival run.
+- A daily result that raises the trust level to 5 also causes a game over.
 
 The time limit expiring does not immediately end the game. You can continue trying to leave school.
 

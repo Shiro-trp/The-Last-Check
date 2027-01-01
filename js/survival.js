@@ -4,7 +4,7 @@
    ver.0.4.0 / 7日間サバイバル進行管理
 ======================================== */
 const SurvivalProgress = (() => {
-  const state = { day: 1, trust: 3, grades: [], times: [], active: false, finished: false, dayRecorded: false, historySaved: false };
+  const state = { day: 1, trust: 3, grades: [], times: [], weekSchedule: [], active: false, finished: false, gameOver: false, dayRecorded: false, historySaved: false };
   const HISTORY_KEY = "the-last-check-survival-history-v1";
   const HISTORY_LIMIT = 10;
   const points = { S: 4, A: 3, B: 2, C: 1 };
@@ -38,8 +38,8 @@ const SurvivalProgress = (() => {
   function saveCompletedRun() {
     if (!state.finished || state.historySaved) return;
     const total = state.grades.reduce((sum, value) => sum + (points[value] || 0), 0);
-    const completedWeek = state.day >= 7 && state.trust < 5;
-    const record = { date: new Date().toISOString(), grades: [...state.grades], times: [...state.times], total, trust: state.trust, result: state.trust >= 5 ? "GAME OVER" : "COMPLETE", finalGrade: completedWeek ? finalGrade(total) : null };
+    const completedWeek = state.day >= 7 && !state.gameOver;
+    const record = { date: new Date().toISOString(), grades: [...state.grades], times: [...state.times], total, trust: state.trust, result: state.gameOver ? "GAME OVER" : "COMPLETE", finalGrade: completedWeek ? finalGrade(total) : null };
     try {
       const history = readHistory();
       history.unshift(record);
@@ -151,8 +151,8 @@ const SurvivalProgress = (() => {
     panel.replaceChildren();
     panel.className = "survival-result-overlay";
     const english = currentLanguage === "en";
-    const isFinal = state.finished && state.day >= 7 && state.trust < 5;
-    const isGameOver = state.trust >= 5;
+    const isFinal = state.finished && state.day >= 7 && !state.gameOver;
+    const isGameOver = state.gameOver;
     panel.className = "survival-result-overlay" + (isFinal ? " survival-final-ending" : isGameOver ? " survival-game-over" : "");
 
     const headingText = isGameOver
@@ -225,8 +225,8 @@ const SurvivalProgress = (() => {
     next.addEventListener("click", () => {
       panel.hidden = true;
       if (state.finished) {
-        state.day = 1; state.trust = 3; state.grades = []; state.times = [];
-        state.active = false; state.finished = false; state.dayRecorded = false; state.historySaved = false;
+        state.day = 1; state.trust = 3; state.grades = []; state.times = []; state.weekSchedule = [];
+        state.active = false; state.finished = false; state.gameOver = false; state.dayRecorded = false; state.historySaved = false;
         const status = document.getElementById("survival-status");
         if (status) status.remove();
         showTitle();
@@ -282,12 +282,42 @@ const SurvivalProgress = (() => {
           : "新しい一日が始まる。今日の活動に備えて、無事の完退を目指そう。")
     );
 
+    // 1日目は生成済みの1週間予定をまとめて公開し、以降は本日の予定を強調する。
+    if (state.weekSchedule.length === 7) {
+      const schedule = makeElement("section", "survival-week-schedule");
+      schedule.append(
+        makeElement("h3", "survival-schedule-heading",
+          english ? "WEEKLY CLUB SCHEDULE" : "今週の部活動予定")
+      );
+      const list = makeElement("div", "survival-schedule-list");
+      state.weekSchedule.forEach((activity, index) => {
+        const row = makeElement("div", "survival-schedule-row" + (index + 1 === state.day ? " today" : ""));
+        row.append(
+          makeElement("span", "survival-schedule-day",
+            english ? ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"][index]
+              : ["月", "火", "水", "木", "金", "土", "日"][index]),
+          makeElement("strong", "survival-schedule-activity", getClubActivityLabel(activity, english))
+        );
+        list.append(row);
+      });
+      schedule.append(list);
+      panel.append(schedule);
+    }
+
     const start = makeElement("button", "survival-result-next survival-day-start",
       english ? "START DAY " + state.day : "第" + state.day + "日目を開始");
     start.type = "button";
     start.addEventListener("click", () => {
       panel.hidden = true;
-      beginSurvivalDay();
+      if (state.day === 1) {
+        // 初日はタイトル画面で選んだ活動のまま開始する。
+        beginSurvivalDay();
+        return;
+      }
+      // 2日目以降は、その日の活動を選んでから開始する。
+      activityScreen.style.display = "flex";
+      timerElement.hidden = true;
+      document.body.classList.remove("game-started");
     });
     panel.append(start);
     panel.hidden = false;
@@ -326,21 +356,26 @@ const SurvivalProgress = (() => {
   }
 
   function start() {
-    if (!state.active) {
-      state.day = 1; state.trust = 3; state.grades = []; state.times = [];
-      state.active = true; state.finished = false; state.dayRecorded = false; state.historySaved = false;
+    if (state.active) {
+      // 2日目以降は活動選択後に同じ開始処理を呼び出す。
+      beginSurvivalDay();
+      return;
     }
+    state.day = 1; state.trust = 3; state.grades = []; state.times = [];
+    state.weekSchedule = createWeeklyActivitySchedule();
+    state.active = true; state.finished = false; state.gameOver = false; state.dayRecorded = false; state.historySaved = false;
     updateStatus();
     showDayIntro();
   }
 
-  function record(grade, detail) {
+  function record(grade, detail, options = {}) {
     if (!state.active || state.finished || state.dayRecorded || state.grades.length >= 7) return;
     state.dayRecorded = true;
     state.grades.push(grade);
     state.times.push(Math.max(0, remainingSeconds));
     updateTrust(grade);
-    if (state.day >= 7 || state.trust >= 5) state.finished = true;
+    state.gameOver = options.terminal === true || state.trust >= 5;
+    if (state.day >= 7 || state.gameOver) state.finished = true;
     saveCompletedRun();
     updateStatus();
     showResult(grade, detail);
@@ -351,9 +386,17 @@ const SurvivalProgress = (() => {
     renderHistory();
   }
 
+  function getTrustLevel() {
+    return state.trust;
+  }
+
+  function getClubActivityForToday() {
+    return state.weekSchedule[state.day - 1] || "normal";
+  }
+
   function getState() {
     return { ...state, grades: [...state.grades], times: [...state.times] };
   }
 
-  return { start, record, refresh, getState, renderHistory };
+  return { start, record, refresh, getState, getTrustLevel, getClubActivityForToday, renderHistory };
 })();
