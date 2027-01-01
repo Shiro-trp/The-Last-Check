@@ -2,7 +2,9 @@
    先生の話イベント演出
 ======================================== */
 #teacher-talk-overlay,
-#key-duty-overlay {
+#key-duty-overlay,
+#third-floor-application-overlay,
+#school-completion-overlay {
   position: fixed;
   top: calc(18% + 5px);
   left: 50%;
@@ -33,7 +35,9 @@
 }
 
 #teacher-talk-overlay.show,
-#key-duty-overlay.show {
+#key-duty-overlay.show,
+#third-floor-application-overlay.show,
+#school-completion-overlay.show {
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, 0);
