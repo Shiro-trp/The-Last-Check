@@ -148,9 +148,10 @@ startAdministratorPatrol();
   
   result.hidden = true;
 
-  hallPlayerX = inMusicRoom
+  const localDoorIndex = FLOOR_ROOM_INDEXES[currentFloor].indexOf(currentRoomIndex);
+  hallPlayerX = inMusicRoom && currentFloor === 1
     ? 0
-    : hallDoorPositions[currentRoomIndex] - 12;
+    : hallDoorPositions[Math.max(0, localDoorIndex)] - 12;
 
   hallDirection = 0;
   hallFacing = inMusicRoom ? 1 : -1;
@@ -163,7 +164,7 @@ function enterSelectedClassroom() {
   if (!inHallway || gameFinished) return;
 
   const doorIndex = findNearbyDoor();
-  const atMusicRoom = hallPlayerX <= 0;
+  const atMusicRoom = currentFloor === 1 && hallPlayerX <= 0;
 
   // 鍵を選択している場合は音楽室を施錠
 if (
