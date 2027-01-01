@@ -208,20 +208,6 @@ const TEXT = {
     fixHelp: "Fix: Repair identified problems",
     goalHelp: "Goal: Complete required tasks and leave the school",
 
-    // Activity selection
-    begin: "▶ Start Game",
-    chooseActivity: "▶ Choose Activity",
-    activityHeader: "TODAY'S PRACTICE",
-    activityTitle: "Today's Activity",
-    activitySubtitle: "Choose today's activity.",
-    ensembleName: "Ensemble Practice",
-    ensembleDescription: "Fewer classroom problems / Music room restoration required",
-    sectionName: "Section Practice",
-    sectionDescription: "More classroom problems",
-    individualName: "Individual Practice",
-    individualDescription: "Higher chance of key duty",
-    confirmActivity: "▶ Start with This Activity",
-
     // Settings
     languageLabel: "Language",
     back: "Back",
