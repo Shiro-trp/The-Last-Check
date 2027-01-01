@@ -25,7 +25,7 @@ const requiredKeys = [
 const missingIds = requiredIds.filter(id => !ids.includes(id));
 const missingJa = requiredKeys.filter(key => !language.includes(key + ":"));
 const missingFeatures = [
-  ["11 classroom records", /secondGradeClassroom/.test(main) && /classroom8/.test(main)],
+  ["11 classroom records", /1, 2, 3, 4, 5, 6, 7, 8/.test(main) && /secondGradeClassroom/.test(main)],
   ["floor script loaded", index.includes('"floors.js"')],
   ["all three floor layouts", /1:\s*\{/.test(floors) && /2:\s*\{/.test(floors) && /3:\s*\{/.test(floors)],
   ["third-floor application event", floors.includes("thirdFloorApplicationTitle")],
