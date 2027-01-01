@@ -126,6 +126,7 @@ This game is currently in development as a beta version.
 - Fix: Repair any problems you find
 - Exit to Hallway: Move from the classroom into the hallway
 - Enter Classroom: Enter a classroom from the hallway
+- Staircase 1 / 2: Use the nearby staircase buttons to change floors
 - Leave School: Exit through the entrance
 - Play Again: Restart the game
 
@@ -136,7 +137,9 @@ Various events occur depending on the selected activity, player actions, and loc
 The main events include:
 
 - Ensemble Event: Requires the player to restore the music room.
-- Teacher Talk Event: Reduces the remaining time limit by one minute.
+- Third-Floor Access Event: Plays when the player first reaches the third floor each day.
+- School Inspection Complete Event: Plays after all equipment issues across the three floors have been fixed.
+- Teacher Talk Event: Reduces the remaining time limit by 30–60 seconds.
 - Key Duty Event: Requires the player to lock the music room and return the key to the staff office.
 
 Some events introduce additional tasks beyond the regular facility inspections. Check the task panel and make sure all required tasks are completed.
