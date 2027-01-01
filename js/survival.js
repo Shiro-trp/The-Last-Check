@@ -287,6 +287,11 @@ const SurvivalProgress = (() => {
     start.type = "button";
     start.addEventListener("click", () => {
       panel.hidden = true;
+      if (state.day === 1) {
+        // 初日はタイトル画面で選んだ活動のまま開始する。
+        beginSurvivalDay();
+        return;
+      }
       // 2日目以降は、その日の活動を選んでから開始する。
       activityScreen.style.display = "flex";
       timerElement.hidden = true;
