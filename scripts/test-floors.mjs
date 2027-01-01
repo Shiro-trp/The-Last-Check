@@ -26,6 +26,7 @@ const context = {
   $: id => elements.get(id),
   document: { createElement: () => makeElement() },
   currentFloor: 1,
+  thirdFloorApplicationShown: false,
   FLOOR_ROOM_INDEXES: { 1: [0, 1, 2], 2: [3, 4, 5, 6, 7], 3: [8, 9, 10] },
   classrooms: Array.from({ length: 11 }, (_, i) => ({ nameKey: "room" + i })),
   hallDoorPositions: [250, 600, 950],
