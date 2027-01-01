@@ -1927,3 +1927,8 @@ body.game-started .game-controls-dock > .equipment-controls:not(:has(button:not(
   margin: 0 !important;
   padding: 0 !important;
 }
+
+
+/* 常時表示する階層HUD。廊下のスクロールとは独立させる。 */
+#floor-indicator { display:none; position:absolute; top:7px; left:7px; z-index:120; min-width:48px; padding:5px 9px; color:#f3e8d3; background:rgba(18,21,23,.94); border:1px solid #806b4e; border-left:3px solid #a83b35; border-radius:2px; box-shadow:0 2px 7px rgba(0,0,0,.35); font-size:12px; font-weight:800; letter-spacing:1px; line-height:1.2; text-align:center; pointer-events:none; }
+body.game-started #floor-indicator { display:block; }

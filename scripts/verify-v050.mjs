@@ -35,10 +35,14 @@ const missingFeatures = [
   ["school completion event", main.includes("schoolCompletionTitle")],
   ["both event overlays styled", eventStyles.includes("#third-floor-application-overlay.show") && eventStyles.includes("#school-completion-overlay.show")],
   ["floor-to-room mapping", floors.includes("FLOOR_ROOM_INDEXES[currentFloor][localIndex]")],
-  ["PWA cache v47", worker.includes("the-last-check-pwa-v47")],
+  ["PWA cache v48", worker.includes("the-last-check-pwa-v48")],
   ["new floor script cached", worker.includes('"./js/floors.js"')],
   ["legacy activity selection removed", !html.includes('id="activity-screen"') && !main.includes("selectedActivity") && !read("js/ui.js").includes("activityChoiceButtons")],
-  ["floor transition clears stale scenes", floors.includes("room.hidden = true") && floors.includes("branchHallwayScene.hidden = true")]
+  ["floor transition clears stale scenes", floors.includes("room.hidden = true") && floors.includes("branchHallwayScene.hidden = true")],
+  ["floor HUD is outside the scrolling corridor", html.indexOf('id="floor-indicator"') < html.indexOf('id="hallway-world"')],
+  ["corridor landmark labels removed", floors.includes("landmark.setAttribute(\"aria-label\"") && !floors.includes("landmark.textContent = t(key)")],
+  ["floor HUD always shown during gameplay", read("css/game.css").includes("body.game-started #floor-indicator")],
+  ["door and stair bases align with corridor floor", read("css/room.css").includes("height: 145px") && read("css/room.css").includes("top: 50px")]
 ].filter(([, ok]) => !ok).map(([name]) => name);
 
 if (duplicates.length || missingIds.length || missingTranslations.length || missingFeatures.length) {

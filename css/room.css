@@ -78,9 +78,9 @@
 /* 教室の入口 */
 .hall-door {
   position: absolute;
-  top: 55px;
+  top: 50px;
   width: 100px;
-  height: 135px;
+  height: 145px;
   border: 5px solid #805b3a;
   border-bottom: 10px solid #805b3a;
   background: #b78b60;
@@ -392,26 +392,27 @@
 .floor-stair,
 .floor-toilet {
   position: absolute;
-  top: 65px;
+  top: 50px;
   width: 82px;
-  height: 118px;
+  height: 145px;
   box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   padding: 5px;
-  color: #e9e0d1;
-  background: linear-gradient(180deg, #535b5d, #303638);
-  border: 4px solid #777064;
-  border-bottom-width: 9px;
-  font-size: 12px;
-  font-weight: 700;
+  color: transparent;
+  background: repeating-linear-gradient(180deg, transparent 0 17px, rgba(210,205,190,.22) 18px 20px), linear-gradient(90deg, #171c1e, #343b3d 50%, #171c1e);
+  border: 5px solid #777064;
+  border-bottom: 10px solid #4a443a;
+  box-shadow: inset 0 0 0 3px #171b1d, 0 3px 0 rgba(0,0,0,.22);
+  font-size: 0;
 }
 .floor-toilet {
   background: linear-gradient(180deg, #d8d3c7, #aaa69b);
   border-color: #79766d;
-  color: #25292a;
+  color: transparent;
+  box-shadow: inset 0 0 0 3px #b5b0a5, 0 3px 0 rgba(0,0,0,.22);
 }
 #floor-doors .hall-door { z-index: 1; }
 #floor-landmarks { position: absolute; inset: 0; pointer-events: none; }

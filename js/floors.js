@@ -70,7 +70,8 @@ function renderFloorLayout() {
     const landmark = document.createElement("div");
     landmark.className = type === "stair" ? "floor-stair" : "floor-toilet";
     landmark.style.left = x + "px";
-    landmark.textContent = t(key);
+    // 階段・トイレは建築物として描画し、廊下内の案内標識は置かない。
+    landmark.setAttribute("aria-label", t(key));
     floorLandmarks.append(landmark);
   });
 
