@@ -37,6 +37,7 @@ const context = {
   hallPlayer: { offsetWidth: 64 },
   hallPlayerX: 0,
   hallFacing: 1,
+  hallDirection: 0,
   gameFinished: false,
   inHallway: true,
   inMusicRoom: false,
