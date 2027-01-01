@@ -263,7 +263,6 @@ const SurvivalProgress = (() => {
     const english = currentLanguage === "en";
 
     // 初回開始でもイントロを表示できるよう、ゲーム画面を先に有効化する。
-    activityScreen.style.display = "none";
     timerElement.hidden = true;
     document.body.classList.add("game-started");
     const dayNames = english
@@ -309,15 +308,8 @@ const SurvivalProgress = (() => {
     start.type = "button";
     start.addEventListener("click", () => {
       panel.hidden = true;
-      if (state.day === 1) {
-        // 初日はタイトル画面で選んだ活動のまま開始する。
-        beginSurvivalDay();
-        return;
-      }
-      // 2日目以降は、その日の活動を選んでから開始する。
-      activityScreen.style.display = "flex";
-      timerElement.hidden = true;
-      document.body.classList.remove("game-started");
+      // 各日の活動内容は週予定から自動決定する。
+      beginSurvivalDay();
     });
     panel.append(start);
     panel.hidden = false;
@@ -326,10 +318,6 @@ const SurvivalProgress = (() => {
   function beginSurvivalDay() {
     restartGame();
     resetAdministratorForNewDay();
-
-    // restartGame() は通常の再プレイ用に活動選択画面を表示するため、
-    // サバイバルの翌日開始では必ずゲーム画面へ切り替える。
-    activityScreen.style.display = "none";
 
     room.hidden = false;
     hallwayScene.hidden = true;
@@ -356,8 +344,7 @@ const SurvivalProgress = (() => {
   }
 
   function start() {
-    if (state.active) {
-      // 2日目以降は活動選択後に同じ開始処理を呼び出す。
+    if (state.active && !state.finished) {
       beginSurvivalDay();
       return;
     }
