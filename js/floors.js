@@ -135,6 +135,15 @@ function changeFloor(staircase) {
   hallFacing = 1;
   updateHallPlayer();
   setMessage("floorChanged", { floor: currentFloor });
+  if (currentFloor === 3 && !thirdFloorApplicationShown) {
+    thirdFloorApplicationShown = true;
+    showEventEffect({
+      id: "third-floor-application-overlay",
+      titleKey: "thirdFloorApplicationTitle",
+      descriptionKey: "thirdFloorApplicationDescription",
+      duration: 3500
+    });
+  }
 }
 
 staircase1Button.addEventListener("click", () => changeFloor(1));
