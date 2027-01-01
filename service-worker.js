@@ -18,6 +18,7 @@ const APP_SHELL = [
   "./js/main.js",
   "./js/player.js",
   "./js/rooms.js",
+  "./js/floors.js",
   "./js/equipment.js",
   "./js/events.js",
   "./js/tasks.js",
