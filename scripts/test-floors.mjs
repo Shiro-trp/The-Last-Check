@@ -37,7 +37,7 @@ const context = {
   inHallway: true,
   inMusicRoom: false,
   stopHallMoving() {},
-  updateHallPlayer() { this.updateAreaButtons(); },
+  updateHallPlayer() {},
   updateAreaButtons() {},
   showHallway() {},
   setMessage() {},
