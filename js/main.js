@@ -225,6 +225,17 @@ function updateResult() {
     completeTask("normal", "musicRoomInspection");
   }
 
+  // 全フロアの不備が解消されたとき、一度だけ完了イベントを表示
+  if (countAllIssues() === 0 && !schoolCompletionEventShown) {
+    schoolCompletionEventShown = true;
+    showEventEffect({
+      id: "school-completion-overlay",
+      titleKey: "schoolCompletionTitle",
+      descriptionKey: "schoolCompletionDescription",
+      duration: 3500
+    });
+  }
+
   // タスクパネルを更新
   updateTaskUI();
 
