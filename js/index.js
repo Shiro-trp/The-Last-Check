@@ -18,6 +18,7 @@ const scripts = [
   "main.js",
   "player.js",
   "rooms.js",
+  "floors.js",
   "equipment.js",
   "events.js",
   "tasks.js",
