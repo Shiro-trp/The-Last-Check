@@ -41,7 +41,7 @@ const context = {
   updateAreaButtons() {},
   showHallway() {},
   setMessage() {},
-  t: key => key,
+  t: key => key === "floorLabel" ? "階" : key,
   showEventEffect: event => events.push(event)
 };
 
