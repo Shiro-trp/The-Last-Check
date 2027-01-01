@@ -181,6 +181,8 @@ function restartGame() {
   inBranchHallway = false;
   inMusicRoom = true;
   currentRoomIndex = 0;
+  currentFloor = 1;
+  renderFloorLayout();
 
   // 音楽室のプレイヤー
   playerX = 0;
