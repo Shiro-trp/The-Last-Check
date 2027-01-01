@@ -35,8 +35,10 @@ const missingFeatures = [
   ["school completion event", main.includes("schoolCompletionTitle")],
   ["both event overlays styled", eventStyles.includes("#third-floor-application-overlay.show") && eventStyles.includes("#school-completion-overlay.show")],
   ["floor-to-room mapping", floors.includes("FLOOR_ROOM_INDEXES[currentFloor][localIndex]")],
-  ["PWA cache v46", worker.includes("the-last-check-pwa-v46")],
-  ["new floor script cached", worker.includes('"./js/floors.js"')]
+  ["PWA cache v47", worker.includes("the-last-check-pwa-v47")],
+  ["new floor script cached", worker.includes('"./js/floors.js"')],
+  ["legacy activity selection removed", !html.includes('id="activity-screen"') && !main.includes("selectedActivity") && !read("js/ui.js").includes("activityChoiceButtons")],
+  ["floor transition clears stale scenes", floors.includes("room.hidden = true") && floors.includes("branchHallwayScene.hidden = true")]
 ].filter(([, ok]) => !ok).map(([name]) => name);
 
 if (duplicates.length || missingIds.length || missingTranslations.length || missingFeatures.length) {
