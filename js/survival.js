@@ -4,7 +4,7 @@
    ver.0.4.0 / 7日間サバイバル進行管理
 ======================================== */
 const SurvivalProgress = (() => {
-  const state = { day: 1, trust: 3, grades: [], times: [], active: false, finished: false, dayRecorded: false, historySaved: false };
+  const state = { day: 1, trust: 3, grades: [], times: [], active: false, finished: false, gameOver: false, dayRecorded: false, historySaved: false };
   const HISTORY_KEY = "the-last-check-survival-history-v1";
   const HISTORY_LIMIT = 10;
   const points = { S: 4, A: 3, B: 2, C: 1 };
@@ -38,8 +38,8 @@ const SurvivalProgress = (() => {
   function saveCompletedRun() {
     if (!state.finished || state.historySaved) return;
     const total = state.grades.reduce((sum, value) => sum + (points[value] || 0), 0);
-    const completedWeek = state.day >= 7 && state.trust < 5;
-    const record = { date: new Date().toISOString(), grades: [...state.grades], times: [...state.times], total, trust: state.trust, result: state.trust >= 5 ? "GAME OVER" : "COMPLETE", finalGrade: completedWeek ? finalGrade(total) : null };
+    const completedWeek = state.day >= 7 && !state.gameOver;
+    const record = { date: new Date().toISOString(), grades: [...state.grades], times: [...state.times], total, trust: state.trust, result: state.gameOver ? "GAME OVER" : "COMPLETE", finalGrade: completedWeek ? finalGrade(total) : null };
     try {
       const history = readHistory();
       history.unshift(record);
@@ -151,8 +151,8 @@ const SurvivalProgress = (() => {
     panel.replaceChildren();
     panel.className = "survival-result-overlay";
     const english = currentLanguage === "en";
-    const isFinal = state.finished && state.day >= 7 && state.trust < 5;
-    const isGameOver = state.trust >= 5;
+    const isFinal = state.finished && state.day >= 7 && !state.gameOver;
+    const isGameOver = state.gameOver;
     panel.className = "survival-result-overlay" + (isFinal ? " survival-final-ending" : isGameOver ? " survival-game-over" : "");
 
     const headingText = isGameOver
@@ -226,7 +226,7 @@ const SurvivalProgress = (() => {
       panel.hidden = true;
       if (state.finished) {
         state.day = 1; state.trust = 3; state.grades = []; state.times = [];
-        state.active = false; state.finished = false; state.dayRecorded = false; state.historySaved = false;
+        state.active = false; state.finished = false; state.gameOver = false; state.dayRecorded = false; state.historySaved = false;
         const status = document.getElementById("survival-status");
         if (status) status.remove();
         showTitle();
@@ -328,19 +328,20 @@ const SurvivalProgress = (() => {
   function start() {
     if (!state.active) {
       state.day = 1; state.trust = 3; state.grades = []; state.times = [];
-      state.active = true; state.finished = false; state.dayRecorded = false; state.historySaved = false;
+      state.active = true; state.finished = false; state.gameOver = false; state.dayRecorded = false; state.historySaved = false;
     }
     updateStatus();
     showDayIntro();
   }
 
-  function record(grade, detail) {
+  function record(grade, detail, options = {}) {
     if (!state.active || state.finished || state.dayRecorded || state.grades.length >= 7) return;
     state.dayRecorded = true;
     state.grades.push(grade);
     state.times.push(Math.max(0, remainingSeconds));
     updateTrust(grade);
-    if (state.day >= 7 || state.trust >= 5) state.finished = true;
+    state.gameOver = options.terminal === true || state.trust >= 5;
+    if (state.day >= 7 || state.gameOver) state.finished = true;
     saveCompletedRun();
     updateStatus();
     showResult(grade, detail);
