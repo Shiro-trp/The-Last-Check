@@ -4,16 +4,43 @@
     イベント設定
 ======================================== */
 
-// イベントの発生確率
+// イベントの基本発生確率（従来の値を維持）
 const EVENT_PROBABILITIES = {
   teacherTalk: 0.40,
-
   keyDuty: {
     ensemble: 0.10,
     section: 0.10,
     individual: 0.40
   }
 };
+
+// 週単位で公開する部活動予定。活動選択（合奏/パート/個人練習）とは別の要素。
+const WEEKLY_CLUB_ACTIVITIES = ["ensemble", "chat", "section", "normal"];
+const CLUB_ACTIVITY_MULTIPLIERS = {
+  ensemble: { teacherTalk: 2, keyDuty: 0.5 },
+  chat: { teacherTalk: 0.5, keyDuty: 0.5 },
+  section: { teacherTalk: 1, keyDuty: 2 },
+  normal: { teacherTalk: 1, keyDuty: 1 }
+};
+
+function createWeeklyActivitySchedule() {
+  return Array.from({ length: 7 }, () =>
+    WEEKLY_CLUB_ACTIVITIES[
+      Math.floor(Math.random() * WEEKLY_CLUB_ACTIVITIES.length)
+    ]
+  );
+}
+
+function getClubActivityLabel(activity, english = currentLanguage === "en") {
+  const labels = english
+    ? { ensemble: "Ensemble", chat: "Free talk", section: "Section practice", normal: "Regular practice" }
+    : { ensemble: "合奏", chat: "雑談", section: "パート練習", normal: "通常活動" };
+  return labels[activity] || labels.normal;
+}
+
+function getAdjustedProbability(base, multiplier) {
+  return Math.max(0, Math.min(1, base * multiplier));
+}
 
 // 先生の話による時間減少パターン
 const TEACHER_TALK_PENALTIES = [30, 45, 60];
@@ -43,16 +70,24 @@ function determineEvents() {
     musicRoomRestoration: false
   };
 
-  // 先生の話：全活動共通で40%
-  todayEvents.teacherTalk =
-    Math.random() < EVENT_PROBABILITIES.teacherTalk;
+  // 週予定に応じて基本確率へ倍率を適用する。
+  const clubActivity = SurvivalProgress.getClubActivityForToday();
+  const multiplier = CLUB_ACTIVITY_MULTIPLIERS[clubActivity] || CLUB_ACTIVITY_MULTIPLIERS.normal;
 
-  // 鍵当番：活動内容によって確率が変化
-  const keyDutyProbability =
-    EVENT_PROBABILITIES.keyDuty[selectedActivity];
+  const teacherTalkProbability = getAdjustedProbability(
+    EVENT_PROBABILITIES.teacherTalk,
+    multiplier.teacherTalk
+  );
+  todayEvents.teacherTalk = Math.random() < teacherTalkProbability;
 
-  todayEvents.keyDuty =
-    Math.random() < keyDutyProbability;
+  // 鍵当番は従来どおり当日のプレイヤー活動を基本確率とし、週予定の倍率を追加する。
+  const baseKeyDutyProbability =
+    EVENT_PROBABILITIES.keyDuty[selectedActivity] ?? EVENT_PROBABILITIES.keyDuty.individual;
+  const keyDutyProbability = getAdjustedProbability(
+    baseKeyDutyProbability,
+    multiplier.keyDuty
+  );
+  todayEvents.keyDuty = Math.random() < keyDutyProbability;
 
   // 合奏：音楽室の復元が必須
   todayEvents.musicRoomRestoration =
