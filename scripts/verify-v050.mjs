@@ -8,6 +8,9 @@ const language = read("js/language.js");
 const index = read("js/index.js");
 const worker = read("service-worker.js");
 const eventStyles = read("css/events.css");
+const game = read("js/game.js");
+const survival = read("js/survival.js");
+const ui = read("js/ui.js");
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 const duplicates = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
@@ -42,7 +45,11 @@ const missingFeatures = [
   ["floor HUD is outside the scrolling corridor", html.indexOf('id="floor-indicator"') < html.indexOf('id="hallway-world"')],
   ["corridor landmark labels removed", floors.includes("landmark.setAttribute(\"aria-label\"") && !floors.includes("landmark.textContent = t(key)")],
   ["floor HUD always shown during gameplay", read("css/game.css").includes("body.game-started #floor-indicator")],
-  ["door and stair bases align with corridor floor", read("css/room.css").includes("height: 145px") && read("css/room.css").includes("top: 50px")]
+  ["door and stair bases align with corridor floor", read("css/room.css").includes("height: 145px") && read("css/room.css").includes("top: 50px")],
+  ["start button enters survival progress", ui.includes("startButton.addEventListener") && ui.includes("SurvivalProgress.start()")],
+  ["survival day reset does not return to title", survival.includes("restartGame({ returnToTitle: false })")],
+  ["restart title navigation is optional", game.includes("function restartGame(options = {})") && game.includes("options.returnToTitle !== false") && game.includes("titleScreen.style.display = returnToTitle ? \"flex\" : \"none\"")],
+  ["normal restart still clears gameplay state", game.includes("if (returnToTitle) document.body.classList.remove(\"game-started\")")]
 ].filter(([, ok]) => !ok).map(([name]) => name);
 
 if (duplicates.length || missingIds.length || missingTranslations.length || missingFeatures.length) {
