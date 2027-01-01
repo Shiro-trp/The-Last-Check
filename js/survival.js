@@ -4,7 +4,7 @@
    ver.0.4.0 / 7日間サバイバル進行管理
 ======================================== */
 const SurvivalProgress = (() => {
-  const state = { day: 1, trust: 3, grades: [], times: [], active: false, finished: false, gameOver: false, dayRecorded: false, historySaved: false };
+  const state = { day: 1, trust: 3, grades: [], times: [], weekSchedule: [], active: false, finished: false, gameOver: false, dayRecorded: false, historySaved: false };
   const HISTORY_KEY = "the-last-check-survival-history-v1";
   const HISTORY_LIMIT = 10;
   const points = { S: 4, A: 3, B: 2, C: 1 };
@@ -225,7 +225,7 @@ const SurvivalProgress = (() => {
     next.addEventListener("click", () => {
       panel.hidden = true;
       if (state.finished) {
-        state.day = 1; state.trust = 3; state.grades = []; state.times = [];
+        state.day = 1; state.trust = 3; state.grades = []; state.times = []; state.weekSchedule = [];
         state.active = false; state.finished = false; state.gameOver = false; state.dayRecorded = false; state.historySaved = false;
         const status = document.getElementById("survival-status");
         if (status) status.remove();
@@ -281,6 +281,28 @@ const SurvivalProgress = (() => {
         english ? "A new school day is waiting. Prepare yourself and aim for a safe exit."
           : "新しい一日が始まる。今日の活動に備えて、無事の完退を目指そう。")
     );
+
+    // 1日目は生成済みの1週間予定をまとめて公開し、以降は本日の予定を強調する。
+    if (state.weekSchedule.length === 7) {
+      const schedule = makeElement("section", "survival-week-schedule");
+      schedule.append(
+        makeElement("h3", "survival-schedule-heading",
+          english ? "WEEKLY CLUB SCHEDULE" : "今週の部活動予定")
+      );
+      const list = makeElement("div", "survival-schedule-list");
+      state.weekSchedule.forEach((activity, index) => {
+        const row = makeElement("div", "survival-schedule-row" + (index + 1 === state.day ? " today" : ""));
+        row.append(
+          makeElement("span", "survival-schedule-day",
+            english ? ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"][index]
+              : ["月", "火", "水", "木", "金", "土", "日"][index]),
+          makeElement("strong", "survival-schedule-activity", getClubActivityLabel(activity, english))
+        );
+        list.append(row);
+      });
+      schedule.append(list);
+      panel.append(schedule);
+    }
 
     const start = makeElement("button", "survival-result-next survival-day-start",
       english ? "START DAY " + state.day : "第" + state.day + "日目を開始");
@@ -340,6 +362,7 @@ const SurvivalProgress = (() => {
       return;
     }
     state.day = 1; state.trust = 3; state.grades = []; state.times = [];
+    state.weekSchedule = createWeeklyActivitySchedule();
     state.active = true; state.finished = false; state.gameOver = false; state.dayRecorded = false; state.historySaved = false;
     updateStatus();
     showDayIntro();
@@ -367,9 +390,13 @@ const SurvivalProgress = (() => {
     return state.trust;
   }
 
+  function getClubActivityForToday() {
+    return state.weekSchedule[state.day - 1] || "normal";
+  }
+
   function getState() {
     return { ...state, grades: [...state.grades], times: [...state.times] };
   }
 
-  return { start, record, refresh, getState, getTrustLevel, renderHistory };
+  return { start, record, refresh, getState, getTrustLevel, getClubActivityForToday, renderHistory };
 })();
